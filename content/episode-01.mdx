@@ -1,0 +1,59 @@
+import {ExecutionContext,Simulator,Timeline,Flashcards,Quiz,LessonActions} from '@/components/interactive';
+
+## Execution context
+
+Every piece of JavaScript code executes within an execution context: an abstract environment that tracks the information necessary to run code. The course introduces two conceptual components: **memory** and **code**.
+
+<ExecutionContext />
+
+## Variable environment
+
+The memory component maintains bindings between identifiers and values. Function declarations create function bindings; they do not execute the function body. The diagram is a teaching model, not a literal representation of engine memory or the full ECMAScript specification.
+
+## Thread of execution
+
+Step through a small script. Notice that `var` bindings start as `undefined`, and assignments update them as execution proceeds. This previews hoisting, which deserves its own lesson.
+
+<Simulator />
+
+## Synchronous and single-threaded
+
+Synchronous describes the order in which operations proceed. Single-threaded describes the number of execution threads in the model. These are different concepts.
+
+<Timeline />
+
+## Asynchronous JavaScript — preview
+
+The browser runtime can coordinate timers and network requests without making the JavaScript thread wait for them to finish. A timer callback becomes eligible to run later, after the current synchronous work completes.
+
+```js
+console.log('Start');
+setTimeout(() => console.log('Timer'), 0);
+console.log('End');
+```
+
+The output is Start, End, Timer. A zero delay does not mean immediate execution. Web Workers can run JavaScript in separate execution environments. The event loop and task scheduling will be explored in later lessons.
+
+## Frontend connections
+
+- Execution contexts help explain scope and closures, including captured values in React callbacks.
+- Long synchronous computations on the main thread can delay rendering and input handling.
+- Asynchronous scheduling helps explain network requests and data fetching with TanStack Query.
+
+## Flashcards
+
+<Flashcards />
+
+## Knowledge check
+
+<Quiz />
+
+## Quick revision
+
+- Execution context: state required for code execution.
+- Variable environment: maintains bindings.
+- Thread of execution: flow of instructions.
+- Synchronous: current operation completes before the next proceeds.
+- Single-threaded: one execution thread processes operations sequentially.
+
+<LessonActions />
