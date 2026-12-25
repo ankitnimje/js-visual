@@ -1,5 +1,6 @@
 import {Flashcards,Quiz,LessonActions} from '@/components/interactive';
 import {CodeStepper} from '@/components/sims';
+import {Predict} from '@/components/learn';
 
 ## The famous loop
 
@@ -17,6 +18,8 @@ x();
 ```
 
 Many people expect `1 2 3 4 5`. The `var` version prints `6 6 6 6 6`.
+
+<Predict prompt="With var i, what five values usually print?" answer="6 6 6 6 6" explanation="The callbacks share one i. The loop finishes first, so every delayed callback reads 6." />
 
 ## Why var prints the same value
 

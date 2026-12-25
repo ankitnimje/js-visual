@@ -1,9 +1,12 @@
 import {Flashcards,Quiz,LessonActions} from '@/components/interactive';
 import {CodeStepper} from '@/components/sims';
+import {Callout} from '@/components/learn';
 
 ## Functions as values
 
 In JavaScript, functions are first-class citizens. You can store a function in a binding, pass it as an argument, and return it from another function. That is why callbacks and higher-order functions are possible.
+
+<Callout>If you can put a number in a variable, you can put a function there too. That single idea unlocks callbacks.</Callout>
 
 ```js
 var greet = function () {

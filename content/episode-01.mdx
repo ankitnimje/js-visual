@@ -1,8 +1,11 @@
 import {ExecutionContext,Simulator,Timeline,Flashcards,Quiz,LessonActions} from '@/components/interactive';
+import {Callout, Predict} from '@/components/learn';
 
 ## Execution context
 
 Every piece of JavaScript code executes within an execution context: an abstract environment that tracks the information necessary to run code. The course introduces two conceptual components: **memory** and **code**.
+
+<Callout title="Mental model">Think of an execution context as a workspace: one side remembers names and values, the other side walks through instructions.</Callout>
 
 <ExecutionContext />
 
@@ -33,6 +36,8 @@ console.log('End');
 ```
 
 The output is Start, End, Timer. A zero delay does not mean immediate execution. Web Workers can run JavaScript in separate execution environments. The event loop and task scheduling will be explored in later lessons.
+
+<Predict prompt="What prints first, second, and third?" answer="Start End Timer" explanation="Start and End are synchronous. The timer callback waits until the current work finishes, even with a 0 ms delay." />
 
 ## Frontend connections
 

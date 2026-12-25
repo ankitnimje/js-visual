@@ -1,11 +1,14 @@
 import {Flashcards,Quiz,LessonActions} from '@/components/interactive';
 import {CodeStepper} from '@/components/sims';
+import {Callout} from '@/components/learn';
 
 ## Engine and runtime
 
 A JavaScript engine parses and executes code. V8 is the engine in Chrome and Node.js. Other browsers use other engines. The engine is not the whole runtime. Browsers add Web APIs, queues, and the event loop around it.
 
 When you say “JavaScript is single-threaded,” you are talking about the main execution thread in this model. The runtime can still wait on timers and network work outside that thread.
+
+<Callout title="Engine versus runtime">The engine runs JavaScript. The runtime adds timers, DOM, queues, and the event loop around that engine.</Callout>
 
 ## Parsing and AST
 

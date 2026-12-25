@@ -1,5 +1,6 @@
 import {Flashcards,Quiz,LessonActions} from '@/components/interactive';
 import {CodeStepper} from '@/components/sims';
+import {Callout, Predict} from '@/components/learn';
 
 ## Creation before execution
 
@@ -16,6 +17,10 @@ console.log(x);
 ```
 
 The first log prints `undefined`. The second prints `7`. The name exists early; the assigned value does not.
+
+<Predict prompt="Before var x = 7 runs, what does console.log(x) print?" answer="undefined" explanation="Creation stores the var binding and initializes it to undefined. The assignment happens later." />
+
+<Callout>Hoisting is about memory setup, not the engine rewriting your file.</Callout>
 
 ## Function hoisting
 

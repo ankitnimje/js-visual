@@ -1,5 +1,6 @@
 import {Flashcards,Quiz,LessonActions} from '@/components/interactive';
 import {TimerTrustSim} from '@/components/sims';
+import {Predict} from '@/components/learn';
 
 ## Delay is a minimum
 
@@ -34,6 +35,8 @@ console.log('C');
 ```
 
 The output is A, C, B.
+
+<Predict prompt="What is the order of A, B, and C?" answer="A C B" explanation="A and C are synchronous. The 0 ms timer still waits until the current script finishes." />
 
 Browsers may also clamp very small delays, especially for nested timers. Do not use nested zero-delay timers as a precise clock.
 

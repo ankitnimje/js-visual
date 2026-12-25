@@ -1,5 +1,6 @@
 import {Flashcards,Quiz,LessonActions} from '@/components/interactive';
 import {EventLoopSim} from '@/components/sims';
+import {Callout, Predict} from '@/components/learn';
 
 ## Runtime pieces
 
@@ -18,6 +19,10 @@ console.log('End');
 ```
 
 The output is Start, End, Timer.
+
+<Predict prompt="If a promise then and a 0 ms timer are both ready, which callback runs first?" answer="promise" explanation="Microtasks such as promise reactions run before the next timer task." />
+
+<Callout title="Remember the order">Finish the current stack, drain microtasks, then take the next task.</Callout>
 
 ## Microtask queue
 

@@ -1,5 +1,6 @@
 import {Flashcards,Quiz,LessonActions} from '@/components/interactive';
 import {ScopeLookup} from '@/components/sims';
+import {Callout} from '@/components/learn';
 
 ## Scope of a binding
 
@@ -31,6 +32,8 @@ When code reads a name, the engine looks in the current lexical environment firs
 <ScopeLookup />
 
 `inner` can read `c`, `b`, and `a`. `outer` cannot read `c`. The global code cannot read `b` or `c`. Lookup goes outward, never inward.
+
+<Callout title="Two different maps">The call stack shows who is running now. The scope chain shows where a name is found.</Callout>
 
 ## What stays private
 

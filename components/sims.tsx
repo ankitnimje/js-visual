@@ -1,7 +1,7 @@
 'use client';
 import {useState} from 'react';
 import {Button} from './ui/button';
-import {ArrowLeft,ArrowRight,RotateCcw} from 'lucide-react';
+import {ArrowLeft, ArrowRight, RotateCcw} from 'lucide-react';
 
 export type SimStep = {
   line?: number;
@@ -22,50 +22,50 @@ export function CodeStepper({title, lines, steps}: {title: string; lines: string
         <h3 className="font-semibold">{title}</h3>
         <span className="muted">Step {step} / {steps.length - 1}</span>
       </div>
-      <div className="h-1 bg-zinc-700 rounded mt-4">
-        <div className="h-1 bg-primary rounded transition-all" style={{width: `${(step / Math.max(steps.length - 1, 1)) * 100}%`}} />
+      <div className="h-1.5 bg-border rounded mt-4">
+        <div className="h-1.5 bg-primary rounded transition-all" style={{width: `${(step / Math.max(steps.length - 1, 1)) * 100}%`}} />
       </div>
       <div className="grid md:grid-cols-[1.4fr_1fr] gap-3 mt-4">
-        <div className="bg-black/30 rounded-lg p-3 font-mono text-sm overflow-x-auto">
+        <div className="bg-code rounded-xl p-3 font-mono text-sm overflow-x-auto border border-border">
           {lines.map((line, i) => (
-            <div key={`${line}-${i}`} className={`whitespace-pre p-2 rounded ${current.line === i ? 'bg-emerald-900/60 text-emerald-200' : 'text-zinc-400'}`}>
-              <span className="mr-3 text-zinc-500">{i + 1}</span>{line}
+            <div key={`${line}-${i}`} className={`whitespace-pre p-2 rounded ${current.line === i ? 'bg-primary/20 text-foreground' : 'text-muted'}`}>
+              <span className="mr-3 text-muted">{i + 1}</span>{line}
             </div>
           ))}
         </div>
         <div className="space-y-3">
           {current.stack ? (
-            <div className="border border-border rounded-lg p-3">
-              <h4 className="text-violet-300 text-sm mb-3">Call stack</h4>
+            <div className="border border-border rounded-xl p-3">
+              <h4 className="text-accent text-sm mb-3">Call stack</h4>
               {current.stack.length ? current.stack.map((frame, i) => (
-                <div key={`${frame}-${i}`} className={`font-mono text-xs py-2 px-2 rounded mb-1 ${i === current.stack!.length - 1 ? 'bg-violet-900/50 text-violet-100' : 'bg-zinc-800 text-zinc-300'}`}>{frame}</div>
+                <div key={`${frame}-${i}`} className={`font-mono text-xs py-2 px-2 rounded-lg mb-1 ${i === current.stack!.length - 1 ? 'bg-primary/20 text-foreground' : 'bg-background text-muted'}`}>{frame}</div>
               )) : <div className="muted">Empty</div>}
             </div>
           ) : null}
           {current.memory ? (
-            <div className="border border-border rounded-lg p-3">
-              <h4 className="text-blue-300 text-sm mb-3">Memory</h4>
+            <div className="border border-border rounded-xl p-3">
+              <h4 className="text-accent text-sm mb-3">Memory</h4>
               {current.memory.map(([k, v]) => (
                 <div key={k} className="flex justify-between gap-3 font-mono text-xs py-2">
-                  <span>{k}</span><span className="text-emerald-300 text-right">{v}</span>
+                  <span>{k}</span><span className="text-success text-right">{v}</span>
                 </div>
               ))}
             </div>
           ) : null}
           {current.extra ? (
-            <div className="border border-border rounded-lg p-3">
-              <h4 className="text-yellow-300 text-sm mb-3">{current.extraLabel ?? 'State'}</h4>
+            <div className="border border-border rounded-xl p-3">
+              <h4 className="text-accent text-sm mb-3">{current.extraLabel ?? 'State'}</h4>
               {current.extra.map(([k, v]) => (
                 <div key={k} className="flex justify-between gap-3 font-mono text-xs py-2">
-                  <span>{k}</span><span className="text-emerald-300 text-right">{v}</span>
+                  <span>{k}</span><span className="text-success text-right">{v}</span>
                 </div>
               ))}
             </div>
           ) : null}
         </div>
       </div>
-      <div className="bg-black/30 rounded p-3 mt-3 font-mono text-sm"><span className="muted">Console &gt; </span>{current.output ?? '—'}</div>
-      <div aria-live="polite" className="my-4 text-sm text-zinc-300">{current.note}</div>
+      <div className="bg-code rounded-xl p-3 mt-3 font-mono text-sm border border-border"><span className="muted">Console &gt; </span>{current.output ?? '—'}</div>
+      <div aria-live="polite" className="my-4 text-sm text-foreground/85">{current.note}</div>
       <div className="flex flex-wrap gap-2">
         <Button variant="outline" aria-label="Reset simulator" onClick={() => setStep(0)}><RotateCcw size={16} /></Button>
         <Button variant="outline" disabled={!step} onClick={() => setStep((s) => s - 1)}><ArrowLeft size={16} /> Back</Button>
@@ -102,14 +102,14 @@ Promise.resolve().then(() => console.log('Promise'));
 console.log('End');`}</pre>
       <div className="grid sm:grid-cols-2 gap-3 mt-4">
         {[['Call stack', current.stack.join(' → ') || 'Empty'], ['Web APIs', current.web], ['Microtask queue', current.micro], ['Callback queue', current.task]].map(([label, value]) => (
-          <div key={label} className="border border-border rounded-lg p-3">
-            <div className="text-xs uppercase tracking-widest text-zinc-500 mb-2">{label}</div>
-            <div className="font-mono text-sm text-emerald-200">{value}</div>
+          <div key={label} className="border border-border rounded-xl p-3">
+            <div className="text-xs uppercase tracking-widest text-muted mb-2">{label}</div>
+            <div className="font-mono text-sm text-success">{value}</div>
           </div>
         ))}
       </div>
-      <div className="bg-black/30 rounded p-3 mt-3 font-mono text-sm"><span className="muted">Console &gt; </span>{current.output}</div>
-      <div aria-live="polite" className="my-4 text-sm text-zinc-300">{current.note}</div>
+      <div className="bg-code rounded-xl p-3 mt-3 font-mono text-sm border border-border"><span className="muted">Console &gt; </span>{current.output}</div>
+      <div aria-live="polite" className="my-4 text-sm text-foreground/85">{current.note}</div>
       <p className="!text-sm">This is a teaching model of browser scheduling, not a profiler.</p>
       <div className="flex flex-wrap gap-2">
         <Button variant="outline" aria-label="Reset event loop" onClick={() => setStep(0)}><RotateCcw size={16} /></Button>
@@ -142,9 +142,9 @@ export function ArrayMethodsSim() {
         ))}
       </div>
       <div className="grid sm:grid-cols-3 gap-3 mt-4">
-        <div className="border border-border rounded-lg p-3"><div className="muted mb-2">Input</div><div className="font-mono">[{nums.join(', ')}]</div></div>
-        <div className="border border-border rounded-lg p-3"><div className="muted mb-2">Callback</div><div className="font-mono text-sm">{mode === 'map' ? 'n => n * 2' : mode === 'filter' ? 'n => n % 2 === 0' : '(acc, n) => acc + n'}</div></div>
-        <div className="border border-border rounded-lg p-3"><div className="muted mb-2">Result</div><div className="font-mono text-emerald-300">{result}</div></div>
+        <div className="border border-border rounded-xl p-3"><div className="muted mb-2">Input</div><div className="font-mono">[{nums.join(', ')}]</div></div>
+        <div className="border border-border rounded-xl p-3"><div className="muted mb-2">Callback</div><div className="font-mono text-sm">{mode === 'map' ? 'n => n * 2' : mode === 'filter' ? 'n => n % 2 === 0' : '(acc, n) => acc + n'}</div></div>
+        <div className="border border-border rounded-xl p-3"><div className="muted mb-2">Result</div><div className="font-mono text-success">{result}</div></div>
       </div>
       <p className="!text-sm mt-4">{note}</p>
     </div>
@@ -179,12 +179,12 @@ outer();`}</pre>
       </div>
       <div className="mt-4 space-y-2">
         {chain.map((row) => (
-          <div key={row.scope} className="flex justify-between gap-3 border border-border rounded-lg p-3 text-sm">
-            <span>{row.scope}</span><span className="text-zinc-300">{row.local}</span>
+          <div key={row.scope} className="flex justify-between gap-3 border border-border rounded-xl p-3 text-sm">
+            <span>{row.scope}</span><span className="text-muted">{row.local}</span>
           </div>
         ))}
       </div>
-      <div className="bg-black/30 rounded p-3 mt-3 font-mono text-sm"><span className="muted">Result &gt; </span>{result}</div>
+      <div className="bg-code rounded-xl p-3 mt-3 font-mono text-sm border border-border"><span className="muted">Result &gt; </span>{result}</div>
     </div>
   );
 }
@@ -199,9 +199,9 @@ export function TimerTrustSim() {
         <Button variant={blocked ? 'default' : 'outline'} onClick={() => setBlocked(true)}>Busy for 3s</Button>
       </div>
       <div className="grid sm:grid-cols-3 gap-3 mt-4 text-sm">
-        <div className="border border-border rounded-lg p-3"><div className="muted">Requested delay</div><div className="text-xl font-bold mt-1">1000 ms</div></div>
-        <div className="border border-border rounded-lg p-3"><div className="muted">Main thread</div><div className="text-xl font-bold mt-1">{blocked ? 'Busy 3000 ms' : 'Free'}</div></div>
-        <div className="border border-border rounded-lg p-3"><div className="muted">Illustrative start</div><div className="text-xl font-bold mt-1">{blocked ? '~3000 ms' : '~1000 ms'}</div></div>
+        <div className="border border-border rounded-xl p-3"><div className="muted">Requested delay</div><div className="text-xl font-bold mt-1">1000 ms</div></div>
+        <div className="border border-border rounded-xl p-3"><div className="muted">Main thread</div><div className="text-xl font-bold mt-1">{blocked ? 'Busy 3000 ms' : 'Free'}</div></div>
+        <div className="border border-border rounded-xl p-3"><div className="muted">Illustrative start</div><div className="text-xl font-bold mt-1">{blocked ? '~3000 ms' : '~1000 ms'}</div></div>
       </div>
       <p className="!text-sm mt-4">{blocked ? 'The timer can expire while the stack is busy. The callback still waits until synchronous work finishes, so it starts late.' : 'If the stack is free when the delay ends, the callback can run soon after 1000 ms. Other queued work can still add a small wait.'}</p>
     </div>

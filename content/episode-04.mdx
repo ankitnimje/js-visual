@@ -1,11 +1,14 @@
 import {Flashcards,Quiz,LessonActions} from '@/components/interactive';
 import {CodeStepper} from '@/components/sims';
+import {Callout} from '@/components/learn';
 
 ## A new context per call
 
 Invoking a function creates a new execution context. That context is independent of the global context and of earlier calls to the same function. After the function returns, that context is gone.
 
 This is why a function can be reused safely: each call gets a fresh place to store parameters and locals.
+
+<Callout title="Fresh workspace">Every invocation gets its own parameters and locals. Two calls to the same function do not share that memory.</Callout>
 
 ## Parameters and arguments
 

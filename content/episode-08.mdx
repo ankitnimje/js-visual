@@ -1,5 +1,6 @@
 import {Flashcards,Quiz,LessonActions} from '@/components/interactive';
 import {CodeStepper} from '@/components/sims';
+import {Predict} from '@/components/learn';
 
 ## Different declarations
 
@@ -17,6 +18,8 @@ let x = 10;
 ```
 
 This is different from `var`, which would print `undefined`. The TDZ exists to make early reads fail loudly.
+
+<Predict prompt="What happens if you log a let binding before its declaration line?" answer="ReferenceError" explanation="let is hoisted but stays in the temporal dead zone until it is initialized." />
 
 <CodeStepper
   title="Temporal dead zone playground"

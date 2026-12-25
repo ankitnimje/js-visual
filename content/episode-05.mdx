@@ -1,11 +1,14 @@
 import {Flashcards,Quiz,LessonActions} from '@/components/interactive';
 import {CodeStepper} from '@/components/sims';
+import {Callout} from '@/components/learn';
 
 ## The empty program
 
 The shortest JavaScript program is an empty file. Even then, the engine creates a global execution context and sets up the global object. In a browser, that global object is `window`.
 
 Open DevTools on a blank page and you can still inspect `window` and `this`. The runtime is already prepared before any of your statements run.
+
+<Callout>Even an empty file still creates a global execution context. The browser has already prepared window and this.</Callout>
 
 ## Global object
 

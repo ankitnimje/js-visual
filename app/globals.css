@@ -1,4 +1,75 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-:root{color-scheme:dark}body{@apply bg-background text-foreground antialiased; font-family:Arial,Helvetica,sans-serif}html{scroll-behavior:smooth}a{@apply text-yellow-300 hover:underline}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #facc15;outline-offset:3px}.panel{@apply rounded-xl border border-border bg-card p-5 my-5}.lesson h2{@apply text-2xl font-semibold tracking-tight mt-12 mb-4 scroll-mt-24}.lesson p{@apply leading-7 text-zinc-300 my-4}.lesson code{@apply font-mono text-sm text-violet-200}.lesson pre{@apply overflow-x-auto rounded-lg bg-black/30 p-4 my-4}.lesson ul{@apply list-disc pl-6 text-zinc-300 space-y-2}.lesson ol{@apply list-decimal pl-6 text-zinc-300 space-y-2}.lesson strong{@apply text-white}.muted{@apply text-sm text-zinc-400} @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+:root {
+  color-scheme: light;
+  --background: 40 33% 97%;
+  --foreground: 240 10% 12%;
+  --border: 36 16% 84%;
+  --card: 0 0% 100%;
+  --muted: 240 6% 40%;
+  --accent: 38 92% 40%;
+  --primary: 45 96% 48%;
+  --primary-foreground: 240 10% 10%;
+  --code: 240 12% 96%;
+  --success: 152 60% 32%;
+  --shadow: 240 10% 20%;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: 240 10% 7%;
+  --foreground: 240 14% 93%;
+  --border: 240 8% 22%;
+  --card: 240 9% 11%;
+  --muted: 240 6% 68%;
+  --accent: 48 96% 67%;
+  --primary: 48 96% 58%;
+  --primary-foreground: 240 10% 8%;
+  --code: 240 12% 8%;
+  --success: 152 55% 62%;
+  --shadow: 0 0% 0%;
+}
+
+body {
+  @apply bg-background text-foreground antialiased;
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+a { @apply text-accent hover:underline; }
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+summary:focus-visible {
+  outline: 2px solid hsl(var(--primary));
+  outline-offset: 3px;
+}
+
+.panel {
+  @apply rounded-2xl border border-border bg-card p-5 my-5 shadow-soft;
+}
+
+.lesson h2 {
+  @apply text-2xl font-semibold tracking-tight mt-12 mb-4 scroll-mt-28;
+}
+
+.lesson p { @apply leading-7 text-foreground/85 my-4; }
+.lesson code { @apply font-mono text-sm text-accent; }
+.lesson pre { @apply overflow-x-auto rounded-xl bg-code p-4 my-4 border border-border; }
+.lesson ul { @apply list-disc pl-6 text-foreground/85 space-y-2; }
+.lesson ol { @apply list-decimal pl-6 text-foreground/85 space-y-2; }
+.lesson strong { @apply text-foreground; }
+.muted { @apply text-sm text-muted; }
+
+.skip-link {
+  @apply sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-primary focus:px-3 focus:py-2 focus:text-primary-foreground;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; animation: none !important; }
+}

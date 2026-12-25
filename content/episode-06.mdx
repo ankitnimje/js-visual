@@ -1,5 +1,6 @@
 import {Flashcards,Quiz,LessonActions} from '@/components/interactive';
 import {CodeStepper} from '@/components/sims';
+import {Predict} from '@/components/learn';
 
 ## undefined is a value
 
@@ -21,6 +22,8 @@ console.log(b); // ReferenceError: b is not defined
 ```
 
 There is no binding named `b`. The program does not print `undefined`. It throws.
+
+<Predict prompt="If b was never declared, what happens when you log b?" answer="ReferenceError" explanation="Lookup fails because the name is missing. JavaScript throws instead of printing undefined." />
 
 <CodeStepper
   title="undefined versus not defined"

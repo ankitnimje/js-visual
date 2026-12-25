@@ -1,9 +1,12 @@
 import {Flashcards,Quiz,LessonActions} from '@/components/interactive';
 import {CodeStepper} from '@/components/sims';
+import {Callout} from '@/components/learn';
 
 ## What a callback is
 
 A callback is a function passed to another function so it can be invoked later or on demand. Because functions are first-class values, this is ordinary JavaScript.
+
+<Callout title="Later, not now">A callback is a promise of work: “run this function when you are ready.” The caller decides the moment.</Callout>
 
 ```js
 function greet(name, next) {

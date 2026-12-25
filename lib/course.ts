@@ -291,3 +291,19 @@ export function storageKeys(id: string) {
 export function sectionId(title: string) {
   return title.toLowerCase().replace(/[^a-z0-9 ]/g, '').trim().replace(/ +/g, '-');
 }
+
+export function lessonMinutes(lesson: Lesson) {
+  if (lesson.kind === 'intro') return 6;
+  if (lesson.slug === 'event-loop' || lesson.slug === 'closures' || lesson.slug === 'js-engine') return 14;
+  if (lesson.kind === 'bonus') return 8;
+  return 11;
+}
+
+export function lessonNeighbors(slug: string) {
+  const index = lessons.findIndex((lesson) => lesson.slug === slug);
+  return {
+    index,
+    prev: index > 0 ? lessons[index - 1] : undefined,
+    next: index >= 0 && index < lessons.length - 1 ? lessons[index + 1] : undefined,
+  };
+}

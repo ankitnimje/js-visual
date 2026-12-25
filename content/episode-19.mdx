@@ -1,5 +1,6 @@
 import {Flashcards,Quiz,LessonActions} from '@/components/interactive';
 import {ArrayMethodsSim} from '@/components/sims';
+import {Predict} from '@/components/learn';
 
 ## map transforms
 
@@ -12,6 +13,8 @@ const doubled = nums.map((n) => n * 2);
 ```
 
 `map` does not change `nums`. Use it when you want a transformed list, such as labels from user objects.
+
+<Predict prompt="What does [1, 2, 3, 4].map(n => n * 2) return?" answer="[2, 4, 6, 8]" explanation="map returns a new array of transformed values and leaves the original list unchanged." />
 
 ## filter selects
 

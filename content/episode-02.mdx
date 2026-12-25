@@ -1,5 +1,6 @@
 import {Flashcards,Quiz,LessonActions} from '@/components/interactive';
 import {CodeStepper} from '@/components/sims';
+import {Callout, Predict} from '@/components/learn';
 
 ## Global execution context
 
@@ -22,6 +23,10 @@ var square4 = square(4);
 ```
 
 `square(n)` and `square(4)` are separate invocations. Each one allocates `num` and `ans` again.
+
+<Predict prompt="After square(n) returns, what is still on the call stack?" answer="global" explanation="The function context is popped. Only the global execution context remains until the next call." />
+
+<Callout title="Stack rule">The newest call must finish before the caller can continue. That is why JavaScript uses a stack.</Callout>
 
 ## Call stack
 

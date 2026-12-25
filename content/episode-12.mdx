@@ -1,9 +1,12 @@
 import {Flashcards,Quiz,LessonActions} from '@/components/interactive';
 import {CodeStepper} from '@/components/sims';
+import {Callout} from '@/components/learn';
 
 ## Closures as private state
 
 A closure can hide a value and expose only the operations that should be public.
+
+<Callout title="Private by default">If outside code cannot name the binding, it cannot casually overwrite it. The returned functions become the only door.</Callout>
 
 ```js
 function createCounter() {

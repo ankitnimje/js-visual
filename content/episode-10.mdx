@@ -1,5 +1,6 @@
 import {Flashcards,Quiz,LessonActions} from '@/components/interactive';
 import {CodeStepper} from '@/components/sims';
+import {Callout, Predict} from '@/components/learn';
 
 ## Functions remember surroundings
 
@@ -24,6 +25,10 @@ counter();
 ```
 
 `outer()` returns `inner`. After `outer` finishes, `counter` still holds that inner function. Each call updates the same closed-over `count`.
+
+<Predict prompt="What do the two counter() calls print?" answer="1 2" explanation="Both calls share the same closed-over count. The first returns 1, the second returns 2." />
+
+<Callout>A closure keeps outer bindings alive because the inner function still needs them.</Callout>
 
 <CodeStepper
   title="Closure playground"

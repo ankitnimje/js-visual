@@ -1,5 +1,6 @@
 import {Flashcards,Quiz,LessonActions} from '@/components/interactive';
 import {CodeStepper} from '@/components/sims';
+import {Callout} from '@/components/learn';
 
 ## What a block is
 
@@ -18,6 +19,8 @@ The block lets you treat several statements as one unit. It also creates a scope
 ## Block scope
 
 `let` and `const` declared in a block are visible only inside that block. `var` is not block scoped. After the block ends, `a` can still be read, while `b` and `c` cannot.
+
+<Callout title="Block fence">Think of `{ }` as a fence for let and const. var can walk through that fence; let and const cannot.</Callout>
 
 ```js
 {
