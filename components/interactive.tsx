@@ -2,7 +2,7 @@
 import {useEffect, useState} from 'react';
 import {Button} from './ui/button';
 import {ArrowRight, ArrowLeft, RotateCcw, Check, Bookmark} from 'lucide-react';
-import {flashcards as allCards, quizzes as allQuizzes, type Flashcard, type QuizQuestion} from '@/lib/study';
+import {flashcards as allCards, interviews as allInterviews, quizzes as allQuizzes, type Flashcard, type InterviewQuestion, type QuizQuestion} from '@/lib/study';
 import {lessons, storageKeys} from '@/lib/course';
 
 export function useStored<T,>(key: string, initial: T) {
@@ -239,6 +239,32 @@ export function Quiz({lesson = 'ep-01', questions}: {lesson?: string; questions?
         ) : (
           <Button className="ml-auto" disabled={Object.keys(checked).length !== items.length} onClick={() => { setSubmitted(true); setBest((b) => Math.max(b, score)); }}>See results</Button>
         )}
+      </div>
+    </div>
+  );
+}
+
+export function InterviewQuestions({lesson = 'ep-01', questions}: {lesson?: string; questions?: InterviewQuestion[]}) {
+  const items = questions ?? allInterviews[lesson] ?? [];
+  const [open, setOpen] = useState<Record<number, boolean>>({});
+  if (!items.length) return null;
+  return (
+    <div className="panel">
+      <p className="muted !mt-0">Answer out loud first, then reveal a sample explanation. These are original practice prompts, not a transcript of the videos.</p>
+      <div className="mt-4 space-y-3">
+        {items.map((item, i) => {
+          const revealed = !!open[i];
+          return (
+            <div key={item.q} className="rounded-xl border border-border p-4">
+              <div className="text-xs uppercase tracking-widest text-accent">Question {i + 1}</div>
+              <div className="font-medium mt-2">{item.q}</div>
+              {revealed ? <p className="!my-3 text-foreground/85">{item.a}</p> : null}
+              <Button className="mt-3" variant="outline" aria-expanded={revealed} onClick={() => setOpen((value) => ({...value, [i]: !revealed}))}>
+                {revealed ? 'Hide answer' : 'Show answer'}
+              </Button>
+            </div>
+          );
+        })}
       </div>
     </div>
   );

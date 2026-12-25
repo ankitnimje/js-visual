@@ -23,7 +23,7 @@ export const lessons: Lesson[] = [
     summary: 'See how the series is structured and how to use these companion notes.',
     videoId: 'pN6jk0uUrD8',
     youtubeTitle: 'Namaste JavaScript Course - JS Video Tutorials by Akshay Saini',
-    sections: ['What this series teaches', 'How to study each chapter', 'Course map', 'Frontend connections', 'Flashcards', 'Knowledge check', 'Quick revision'],
+    sections: ['What this series teaches', 'How to study each chapter', 'Course map', 'Frontend connections', 'Flashcards', 'Knowledge check', 'Interview questions', 'Quick revision'],
     kind: 'intro',
   },
   {
@@ -35,7 +35,7 @@ export const lessons: Lesson[] = [
     summary: 'Build a mental model of the JavaScript engine, execution contexts and synchronous execution.',
     videoId: 'ZvbzSrg0afE',
     youtubeTitle: 'How JavaScript Works & Execution Context | Namaste JavaScript Ep.1',
-    sections: ['Execution context', 'Variable environment', 'Thread of execution', 'Synchronous and single-threaded', 'Asynchronous JavaScript — preview', 'Frontend connections', 'Flashcards', 'Knowledge check', 'Quick revision'],
+    sections: ['Execution context', 'Variable environment', 'Thread of execution', 'Synchronous and single-threaded', 'Asynchronous JavaScript — preview', 'Frontend connections', 'Flashcards', 'Knowledge check', 'Interview questions', 'Quick revision'],
     kind: 'episode',
   },
   {
@@ -47,7 +47,7 @@ export const lessons: Lesson[] = [
     summary: 'Watch the global context, function contexts, and the call stack work together.',
     videoId: 'iLWTnMzWtj4',
     youtubeTitle: 'How JavaScript Code is executed? & Call Stack | Namaste JavaScript Ep. 2',
-    sections: ['Global execution context', 'Invoking a function', 'Call stack', 'Return and cleanup', 'Frontend connections', 'Flashcards', 'Knowledge check', 'Quick revision'],
+    sections: ['Global execution context', 'Invoking a function', 'Call stack', 'Return and cleanup', 'Frontend connections', 'Flashcards', 'Knowledge check', 'Interview questions', 'Quick revision'],
     kind: 'episode',
   },
   {
@@ -59,7 +59,7 @@ export const lessons: Lesson[] = [
     summary: 'See why declarations are available before their lines run, and why values still differ.',
     videoId: 'Fnlnw8uY6jo',
     youtubeTitle: 'Hoisting in JavaScript (variables & functions) | Namaste JavaScript Ep. 3',
-    sections: ['Creation before execution', 'Variable hoisting', 'Function hoisting', 'What is not hoisted the same way', 'Frontend connections', 'Flashcards', 'Knowledge check', 'Quick revision'],
+    sections: ['Creation before execution', 'Variable hoisting', 'Function hoisting', 'What is not hoisted the same way', 'Frontend connections', 'Flashcards', 'Knowledge check', 'Interview questions', 'Quick revision'],
     kind: 'episode',
   },
   {
@@ -71,7 +71,7 @@ export const lessons: Lesson[] = [
     summary: 'Follow parameters, local bindings, and a fresh variable environment on every call.',
     videoId: 'gSDncyuGw0s',
     youtubeTitle: 'How functions work in JS & Variable Environment | Namaste JavaScript Ep. 4',
-    sections: ['A new context per call', 'Parameters and arguments', 'Local variable environment', 'Returning a value', 'Frontend connections', 'Flashcards', 'Knowledge check', 'Quick revision'],
+    sections: ['A new context per call', 'Parameters and arguments', 'Local variable environment', 'Returning a value', 'Frontend connections', 'Flashcards', 'Knowledge check', 'Interview questions', 'Quick revision'],
     kind: 'episode',
   },
   {
@@ -83,7 +83,7 @@ export const lessons: Lesson[] = [
     summary: 'Inspect the global object, the window binding, and this in the browser.',
     videoId: 'QCRpVw2KXf8',
     youtubeTitle: 'SHORTEST JS Program window & this keyword | Namaste JavaScript Ep. 5',
-    sections: ['The empty program', 'Global object', 'Window and this', 'Global bindings', 'Frontend connections', 'Flashcards', 'Knowledge check', 'Quick revision'],
+    sections: ['The empty program', 'Global object', 'Window and this', 'Global bindings', 'Frontend connections', 'Flashcards', 'Knowledge check', 'Interview questions', 'Quick revision'],
     kind: 'episode',
   },
   {
@@ -95,7 +95,7 @@ export const lessons: Lesson[] = [
     summary: 'Separate a missing value from a missing binding, and avoid treating undefined as empty.',
     videoId: 'B7iF6G3EyIk',
     youtubeTitle: 'undefined vs not defined in JS | Namaste JavaScript Ep. 6',
-    sections: ['undefined is a value', 'not defined is an error', 'Allocation versus assignment', 'Loose checks', 'Frontend connections', 'Flashcards', 'Knowledge check', 'Quick revision'],
+    sections: ['undefined is a value', 'not defined is an error', 'Allocation versus assignment', 'Loose checks', 'Frontend connections', 'Flashcards', 'Knowledge check', 'Interview questions', 'Quick revision'],
     kind: 'episode',
   },
   {
@@ -107,7 +107,7 @@ export const lessons: Lesson[] = [
     summary: 'Trace how nested functions look up names through outer environments.',
     videoId: 'uH-tVP8MUs8',
     youtubeTitle: 'The Scope Chain, Scope & Lexical Environment | Namaste JavaScript Ep. 7',
-    sections: ['Scope of a binding', 'Lexical environment', 'Scope chain lookup', 'What stays private', 'Frontend connections', 'Flashcards', 'Knowledge check', 'Quick revision'],
+    sections: ['Scope of a binding', 'Lexical environment', 'Scope chain lookup', 'What stays private', 'Frontend connections', 'Flashcards', 'Knowledge check', 'Interview questions', 'Quick revision'],
     kind: 'episode',
   },
   {
@@ -119,7 +119,7 @@ export const lessons: Lesson[] = [
     summary: 'Learn why let and const are hoisted yet unusable until they are initialized.',
     videoId: 'BNC6slYCj50',
     youtubeTitle: 'let & const in JS Temporal Dead Zone | Namaste JavaScript Ep. 8',
-    sections: ['Different declarations', 'Temporal dead zone', 'const rules', 'Syntax and redeclaration', 'Frontend connections', 'Flashcards', 'Knowledge check', 'Quick revision'],
+    sections: ['Different declarations', 'Temporal dead zone', 'const rules', 'Syntax and redeclaration', 'Frontend connections', 'Flashcards', 'Knowledge check', 'Interview questions', 'Quick revision'],
     kind: 'episode',
   },
   {
@@ -131,7 +131,7 @@ export const lessons: Lesson[] = [
     summary: 'See how blocks create scope for let and const, and how inner names can hide outer ones.',
     videoId: 'lW_erSjyMeM',
     youtubeTitle: 'BLOCK SCOPE & Shadowing in JS | Namaste JavaScript Ep. 9',
-    sections: ['What a block is', 'Block scope', 'Shadowing', 'Illegal shadowing', 'Frontend connections', 'Flashcards', 'Knowledge check', 'Quick revision'],
+    sections: ['What a block is', 'Block scope', 'Shadowing', 'Illegal shadowing', 'Frontend connections', 'Flashcards', 'Knowledge check', 'Interview questions', 'Quick revision'],
     kind: 'episode',
   },
   {
@@ -143,7 +143,7 @@ export const lessons: Lesson[] = [
     summary: 'Revisit the first half of the course through interview-style questions.',
     videoId: 'VIJxU2NYG-Y',
     youtubeTitle: 'QnA - Namaste JavaScript | Diwali Special - Akshay Saini',
-    sections: ['How to use this review', 'Execution and hoisting', 'Scope and declarations', 'Interview habits', 'Frontend connections', 'Flashcards', 'Knowledge check', 'Quick revision'],
+    sections: ['How to use this review', 'Execution and hoisting', 'Scope and declarations', 'Interview habits', 'Frontend connections', 'Flashcards', 'Knowledge check', 'Interview questions', 'Quick revision'],
     kind: 'bonus',
   },
   {
@@ -155,7 +155,7 @@ export const lessons: Lesson[] = [
     summary: 'Understand how a function keeps access to outer bindings after the outer call ends.',
     videoId: 'qikxEIxsXco',
     youtubeTitle: 'Closures in JS | Namaste JavaScript Episode 10',
-    sections: ['Functions remember surroundings', 'A returned inner function', 'Why the values survive', 'Uses and costs', 'Frontend connections', 'Flashcards', 'Knowledge check', 'Quick revision'],
+    sections: ['Functions remember surroundings', 'A returned inner function', 'Why the values survive', 'Uses and costs', 'Frontend connections', 'Flashcards', 'Knowledge check', 'Interview questions', 'Quick revision'],
     kind: 'episode',
   },
   {
@@ -167,7 +167,7 @@ export const lessons: Lesson[] = [
     summary: 'Solve the classic loop interview question with var, let, and function scope.',
     videoId: 'eBTBG4nda2A',
     youtubeTitle: 'setTimeout + Closures Interview Question | Namaste JavaScript Ep. 11',
-    sections: ['The famous loop', 'Why var prints the same value', 'Fixing it with let', 'Fixing it with a closure', 'Frontend connections', 'Flashcards', 'Knowledge check', 'Quick revision'],
+    sections: ['The famous loop', 'Why var prints the same value', 'Fixing it with let', 'Fixing it with a closure', 'Frontend connections', 'Flashcards', 'Knowledge check', 'Interview questions', 'Quick revision'],
     kind: 'episode',
   },
   {
@@ -179,7 +179,7 @@ export const lessons: Lesson[] = [
     summary: 'Practice data hiding, function factories, and once-only helpers built with closures.',
     videoId: 't1nFAMws5FI',
     youtubeTitle: 'CRAZY JS INTERVIEW ft. Closures | Namaste JavaScript Ep. 12',
-    sections: ['Closures as private state', 'Function factories', 'Once and memo helpers', 'Common interview traps', 'Frontend connections', 'Flashcards', 'Knowledge check', 'Quick revision'],
+    sections: ['Closures as private state', 'Function factories', 'Once and memo helpers', 'Common interview traps', 'Frontend connections', 'Flashcards', 'Knowledge check', 'Interview questions', 'Quick revision'],
     kind: 'episode',
   },
   {
@@ -191,7 +191,7 @@ export const lessons: Lesson[] = [
     summary: 'Treat functions as values: store them, pass them, and return them.',
     videoId: 'SHINoHxvTso',
     youtubeTitle: 'FIRST CLASS FUNCTIONS ft. Anonymous Functions | Namaste JavaScript Ep. 13',
-    sections: ['Functions as values', 'Statements and expressions', 'Anonymous functions', 'Parameters and arguments', 'Frontend connections', 'Flashcards', 'Knowledge check', 'Quick revision'],
+    sections: ['Functions as values', 'Statements and expressions', 'Anonymous functions', 'Parameters and arguments', 'Frontend connections', 'Flashcards', 'Knowledge check', 'Interview questions', 'Quick revision'],
     kind: 'episode',
   },
   {
@@ -203,7 +203,7 @@ export const lessons: Lesson[] = [
     summary: 'See how callbacks let later work run, including clicks and timers.',
     videoId: 'btj35dh3_U8',
     youtubeTitle: 'Callback Functions in JS ft. Event Listeners | Namaste JavaScript Ep. 14',
-    sections: ['What a callback is', 'Callbacks and time', 'Event listeners', 'Listeners and closures', 'Frontend connections', 'Flashcards', 'Knowledge check', 'Quick revision'],
+    sections: ['What a callback is', 'Callbacks and time', 'Event listeners', 'Listeners and closures', 'Frontend connections', 'Flashcards', 'Knowledge check', 'Interview questions', 'Quick revision'],
     kind: 'episode',
   },
   {
@@ -215,7 +215,7 @@ export const lessons: Lesson[] = [
     summary: 'Follow the call stack, Web APIs, task queues, and microtasks in the browser runtime.',
     videoId: '8zKuNo4ay8E',
     youtubeTitle: 'Asynchronous JavaScript & EVENT LOOP from scratch | Namaste JavaScript Ep.15',
-    sections: ['Runtime pieces', 'Callback queue', 'Microtask queue', 'Starvation and order', 'Frontend connections', 'Flashcards', 'Knowledge check', 'Quick revision'],
+    sections: ['Runtime pieces', 'Callback queue', 'Microtask queue', 'Starvation and order', 'Frontend connections', 'Flashcards', 'Knowledge check', 'Interview questions', 'Quick revision'],
     kind: 'episode',
   },
   {
@@ -227,7 +227,7 @@ export const lessons: Lesson[] = [
     summary: 'Walk through parsing, interpretation, compilation, and the runtime around the engine.',
     videoId: '2WJL19wDH68',
     youtubeTitle: 'JS Engine EXPOSED Google\'s V8 Architecture | Namaste JavaScript Ep. 16',
-    sections: ['Engine and runtime', 'Parsing and AST', 'Interpreter and compiler', 'Garbage collection', 'Frontend connections', 'Flashcards', 'Knowledge check', 'Quick revision'],
+    sections: ['Engine and runtime', 'Parsing and AST', 'Interpreter and compiler', 'Garbage collection', 'Frontend connections', 'Flashcards', 'Knowledge check', 'Interview questions', 'Quick revision'],
     kind: 'episode',
   },
   {
@@ -239,7 +239,7 @@ export const lessons: Lesson[] = [
     summary: 'Learn why a timer delay is a minimum wait, not a guarantee of exact timing.',
     videoId: 'nqsPmuicJJc',
     youtubeTitle: 'TRUST ISSUES with setTimeout() | Namaste JavaScript Ep.17',
-    sections: ['Delay is a minimum', 'Blocked main thread', 'Zero delay', 'When timers are the wrong tool', 'Frontend connections', 'Flashcards', 'Knowledge check', 'Quick revision'],
+    sections: ['Delay is a minimum', 'Blocked main thread', 'Zero delay', 'When timers are the wrong tool', 'Frontend connections', 'Flashcards', 'Knowledge check', 'Interview questions', 'Quick revision'],
     kind: 'episode',
   },
   {
@@ -251,7 +251,7 @@ export const lessons: Lesson[] = [
     summary: 'Use functions that take or return other functions to remove repeated loops.',
     videoId: 'HkWxvB1RJq0',
     youtubeTitle: 'Higher-Order Functions ft. Functional Programming | Namaste JavaScript Ep. 18',
-    sections: ['What makes a function higher-order', 'Passing behavior', 'Returning behavior', 'Reusable loops', 'Frontend connections', 'Flashcards', 'Knowledge check', 'Quick revision'],
+    sections: ['What makes a function higher-order', 'Passing behavior', 'Returning behavior', 'Reusable loops', 'Frontend connections', 'Flashcards', 'Knowledge check', 'Interview questions', 'Quick revision'],
     kind: 'episode',
   },
   {
@@ -263,7 +263,7 @@ export const lessons: Lesson[] = [
     summary: 'Transform, select, and combine array values with the most common higher-order helpers.',
     videoId: 'zdp0zrpKzIE',
     youtubeTitle: 'map, filter & reduce | Namaste JavaScript Ep. 19',
-    sections: ['map transforms', 'filter selects', 'reduce combines', 'Chaining and copies', 'Frontend connections', 'Flashcards', 'Knowledge check', 'Quick revision'],
+    sections: ['map transforms', 'filter selects', 'reduce combines', 'Chaining and copies', 'Frontend connections', 'Flashcards', 'Knowledge check', 'Interview questions', 'Quick revision'],
     kind: 'episode',
   },
 ];

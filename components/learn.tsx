@@ -30,7 +30,7 @@ export function StudyPath() {
     ['1', 'Watch', 'Open the original lesson'],
     ['2', 'Predict', 'Guess before you run code'],
     ['3', 'Step', 'Use the simulator'],
-    ['4', 'Check', 'Cards, quiz, then complete'],
+    ['4', 'Check', 'Cards, quiz, interview, then complete'],
   ];
   return (
     <ol className="mt-6 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">

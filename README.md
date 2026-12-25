@@ -12,7 +12,7 @@ These pages are original companion material, not a transcript. There is no offic
 - Watch the original lesson, then read notes written in original language.
 - Predict an output before you run a simulator, then check your guess.
 - Step through teaching models of execution, the call stack, hoisting, scope lookup, the event loop, timers, and `map` / `filter` / `reduce`.
-- Review with flashcards and a one-question-at-a-time quiz that explains each answer.
+- Review with flashcards, a one-question-at-a-time quiz, and interview questions. The number of cards and questions follows the chapter, so some lessons have a shorter set and denser lessons have more.
 - Track progress with completion, bookmarks, continue-learning, search, and lesson filters.
 - Switch light, dark, or system themes. Progress stays in the current browser; no account or database is required.
 
@@ -35,4 +35,4 @@ Create a GitHub repository, push this directory, import the repository in Vercel
 
 ## Extend
 
-Lesson metadata lives in `lib/course.ts`. Flashcards and quizzes live in `lib/study.ts`. Lesson notes live in `content/*.mdx`. Interactive components are in `components/interactive.tsx`, `components/sims.tsx`, and `components/learn.tsx`. The button follows the shadcn/ui source-owned component pattern; `components.json` enables adding further components. Each lesson has unique storage keys. Simulations are deterministic teaching examples, not a general JavaScript interpreter. Course videos are embedded from YouTube; playback requires internet and may be subject to embedding restrictions.
+Lesson metadata lives in `lib/course.ts`. Flashcards, quizzes, and interview questions live in `lib/study.ts`. Lesson notes live in `content/*.mdx`. Interactive components are in `components/interactive.tsx`, `components/sims.tsx`, and `components/learn.tsx`. The button follows the shadcn/ui source-owned component pattern; `components.json` enables adding further components. Each lesson has unique storage keys. Simulations are deterministic teaching examples, not a general JavaScript interpreter. Course videos are embedded from YouTube; playback requires internet and may be subject to embedding restrictions.
