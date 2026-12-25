@@ -1,0 +1,85 @@
+import {Flashcards,Quiz,LessonActions} from '@/components/interactive';
+import {CodeStepper} from '@/components/sims';
+
+## What makes a function higher-order
+
+A higher-order function takes another function as an argument, returns a function, or both. This is possible because functions are first-class values.
+
+`map`, `filter`, and `setTimeout` are familiar higher-order functions. You can also write your own.
+
+## Passing behavior
+
+Suppose you need to compute area and circumference for many radii. Copying a loop for each formula repeats the same structure. Instead, pass the formula in:
+
+```js
+function calculate(radii, logic) {
+  var output = [];
+  for (var i = 0; i < radii.length; i++) {
+    output.push(logic(radii[i]));
+  }
+  return output;
+}
+function area(r) {
+  return Math.PI * r * r;
+}
+calculate([1, 2, 3], area);
+```
+
+`calculate` owns the loop. `area` owns the changing behavior.
+
+<CodeStepper
+  title="Higher-order calculate playground"
+  lines={['function calculate(radii, logic) {', '  var output = [];', '  for (var i = 0; i < radii.length; i++) {', '    output.push(logic(radii[i]));', '  }', '  return output;', '}', 'calculate([1, 2], function (r) { return r * 2; });']}
+  steps={[
+    {line: 7, stack: ['Global', 'calculate()'], memory: [['radii', '[1, 2]'], ['logic', 'function'], ['output', '[]'], ['i', '0']], note: 'calculate receives the list and the callback.'},
+    {line: 3, stack: ['Global', 'calculate()', 'logic()'], memory: [['r', '1']], extraLabel: 'calculate memory', extra: [['output', '[]']], note: 'The first callback call doubles 1.'},
+    {line: 3, stack: ['Global', 'calculate()'], memory: [['output', '[2]'], ['i', '1']], note: '2 is pushed. The loop continues.'},
+    {line: 3, stack: ['Global', 'calculate()', 'logic()'], memory: [['r', '2']], extraLabel: 'calculate memory', extra: [['output', '[2]']], note: 'The second callback call doubles 2.'},
+    {line: 5, stack: ['Global'], memory: [['result', '[2, 4]']], output: '[2, 4]', note: 'calculate returns the new list. The original radii are unchanged.'},
+  ]}
+/>
+
+## Returning behavior
+
+A higher-order function can also return a function:
+
+```js
+function greaterThan(limit) {
+  return function (n) {
+    return n > limit;
+  };
+}
+var overTen = greaterThan(10);
+```
+
+`overTen` closes over `limit`. This is a factory built from a higher-order function.
+
+## Reusable loops
+
+The point of the pattern is reuse. Keep the shared workflow in one place and pass the specific operation. That is the functional-programming idea used throughout modern frontend code.
+
+Not every helper needs to be higher-order. Use the pattern when the behavior itself varies.
+
+## Frontend connections
+
+- `array.map(renderItem)` is a higher-order pattern used in React lists.
+- Event APIs take callback functions.
+- Custom hooks and utilities often accept functions so callers can plug in behavior.
+
+## Flashcards
+
+<Flashcards lesson="ep-18" />
+
+## Knowledge check
+
+<Quiz lesson="ep-18" />
+
+## Quick revision
+
+- Higher-order functions take or return functions.
+- Passing a callback reuses a workflow with different behavior.
+- Returning a function can create a configured helper.
+- `map` and `filter` are higher-order functions.
+- Use the pattern to avoid copied loops.
+
+<LessonActions lesson="ep-18" />

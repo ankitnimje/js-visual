@@ -1,0 +1,63 @@
+import {Flashcards,Quiz,LessonActions} from '@/components/interactive';
+import {ScopeLookup} from '@/components/sims';
+
+## Scope of a binding
+
+Scope is where a name can be accessed. A variable declared inside a function is local to that function. A variable declared outside is available more widely, depending on the declaration form.
+
+If a name is in scope, code can read it. If it is out of scope, lookup fails and the name is not defined from that location.
+
+## Lexical environment
+
+A **lexical environment** is the local memory of a scope plus a reference to its outer lexical environment. “Lexical” means the structure comes from where functions and blocks are written in the source.
+
+```js
+function outer() {
+  var b = 20;
+  function inner() {
+    var c = 30;
+    console.log(a, b, c);
+  }
+  inner();
+}
+```
+
+`inner` is written inside `outer`, so its outer environment is `outer`, then the global environment.
+
+## Scope chain lookup
+
+When code reads a name, the engine looks in the current lexical environment first. If the name is missing, it follows the outer reference. That chain of environments is the **scope chain**.
+
+<ScopeLookup />
+
+`inner` can read `c`, `b`, and `a`. `outer` cannot read `c`. The global code cannot read `b` or `c`. Lookup goes outward, never inward.
+
+## What stays private
+
+Local bindings stay private to their scope. That is useful: helper variables inside a function do not leak into the rest of the program. Nested functions can still share outer data when they need it.
+
+The call stack and the scope chain answer different questions. The stack shows who is running now. The scope chain shows where a name is found.
+
+## Frontend connections
+
+- A React component function can close over props and state because of lexical scope.
+- Nested helpers should receive values as arguments or close over them deliberately.
+- Bugs often come from reading a name in the wrong scope, not from the call stack itself.
+
+## Flashcards
+
+<Flashcards lesson="ep-07" />
+
+## Knowledge check
+
+<Quiz lesson="ep-07" />
+
+## Quick revision
+
+- Scope is the visibility of a binding.
+- A lexical environment stores locals and an outer reference.
+- Lookup walks the scope chain outward.
+- Inner scopes can read outer names.
+- Outer scopes cannot read inner locals.
+
+<LessonActions lesson="ep-07" />

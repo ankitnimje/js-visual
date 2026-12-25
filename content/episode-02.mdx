@@ -1,0 +1,72 @@
+import {Flashcards,Quiz,LessonActions} from '@/components/interactive';
+import {CodeStepper} from '@/components/sims';
+
+## Global execution context
+
+When a script starts, the engine creates a **global execution context**. In the course model, that context has a memory part and a code part. Creation stores bindings first. Execution then runs the statements on the thread of execution.
+
+The global context is pushed onto the call stack. As long as it is the only frame, the program is running top-level code.
+
+## Invoking a function
+
+A function call creates a new **function execution context**. That context gets its own memory for parameters and local variables. The function body then runs inside that new context.
+
+```js
+var n = 2;
+function square(num) {
+  var ans = num * num;
+  return ans;
+}
+var square2 = square(n);
+var square4 = square(4);
+```
+
+`square(n)` and `square(4)` are separate invocations. Each one allocates `num` and `ans` again.
+
+## Call stack
+
+The **call stack** tracks which context is running. JavaScript uses a stack because calls nest: the newest invocation must finish before the caller can continue.
+
+<CodeStepper
+  title="Call stack playground"
+  lines={['var n = 2;', 'function square(num) {', '  var ans = num * num;', '  return ans;', '}', 'var square2 = square(n);', 'var square4 = square(4);']}
+  steps={[
+    {line: 0, stack: ['Global'], memory: [['n', 'undefined'], ['square', 'function'], ['square2', 'undefined'], ['square4', 'undefined']], note: 'Creation stores n, square, square2, and square4. Function square is stored with its body.'},
+    {line: 0, stack: ['Global'], memory: [['n', '2'], ['square', 'function'], ['square2', 'undefined'], ['square4', 'undefined']], note: 'Execution assigns 2 to n.'},
+    {line: 5, stack: ['Global', 'square(n)'], memory: [['num', '2'], ['ans', 'undefined']], extraLabel: 'Global memory', extra: [['n', '2'], ['square2', 'undefined']], note: 'square(n) pushes a new context. num is 2.'},
+    {line: 2, stack: ['Global', 'square(n)'], memory: [['num', '2'], ['ans', '4']], extraLabel: 'Global memory', extra: [['n', '2'], ['square2', 'undefined']], note: 'ans becomes 4.'},
+    {line: 3, stack: ['Global'], memory: [['n', '2'], ['square', 'function'], ['square2', '4'], ['square4', 'undefined']], note: 'return pops square(n). square2 receives 4.'},
+    {line: 6, stack: ['Global', 'square(4)'], memory: [['num', '4'], ['ans', '16']], extraLabel: 'Global memory', extra: [['square2', '4'], ['square4', 'undefined']], note: 'A fresh square context runs with num 4.'},
+    {line: 6, stack: ['Global'], memory: [['n', '2'], ['square', 'function'], ['square2', '4'], ['square4', '16']], note: 'square4 receives 16. Only the global context remains.'},
+  ]}
+/>
+
+## Return and cleanup
+
+`return` sends a value back to the caller and finishes the invocation. The function context is popped. Local bindings from that call are no longer on the stack. If another call happens later, it starts with a clean local environment.
+
+When the script ends, the global context is popped too. An empty stack means there is no JavaScript currently running from that program.
+
+## Frontend connections
+
+- Nested React event handlers still run one call stack at a time on the main thread.
+- A stack overflow happens when calls nest too deeply, often from runaway recursion.
+- Debugging a frontend error is easier when you read the stack from the current function back to the caller.
+
+## Flashcards
+
+<Flashcards lesson="ep-02" />
+
+## Knowledge check
+
+<Quiz lesson="ep-02" />
+
+## Quick revision
+
+- A script starts with a global execution context.
+- Each function call pushes a new context.
+- The call stack tracks nested execution.
+- Return pops the current function context.
+- Separate calls do not share local memory.
+
+<LessonActions lesson="ep-02" />

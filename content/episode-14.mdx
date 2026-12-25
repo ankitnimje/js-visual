@@ -1,0 +1,82 @@
+import {Flashcards,Quiz,LessonActions} from '@/components/interactive';
+import {CodeStepper} from '@/components/sims';
+
+## What a callback is
+
+A callback is a function passed to another function so it can be invoked later or on demand. Because functions are first-class values, this is ordinary JavaScript.
+
+```js
+function greet(name, next) {
+  console.log('Hello ' + name);
+  next();
+}
+greet('Ada', function () {
+  console.log('Done');
+});
+```
+
+`next` is the callback. `greet` decides when to call it.
+
+## Callbacks and time
+
+Callbacks become especially important when work finishes later. A timer, a network response, or a click cannot block the whole program. The runtime stores the function and calls it when the event happens.
+
+```js
+setTimeout(function () {
+  console.log('Later');
+}, 1000);
+console.log('Now');
+```
+
+`Now` prints first. The callback runs after the delay, once the stack is free.
+
+## Event listeners
+
+The browser can listen for clicks, input, and other events:
+
+```js
+document.getElementById('save').addEventListener('click', function () {
+  console.log('Saved');
+});
+```
+
+Registering the listener does not wait for the click. The page stays interactive. When the click happens, the callback runs.
+
+<CodeStepper
+  title="Click counter playground"
+  lines={['var count = 0;', "button.addEventListener('click', function () {", '  count = count + 1;', '  console.log(count);', '});', '// user clicks twice']}
+  steps={[
+    {line: 0, stack: ['Global'], memory: [['count', '0']], extraLabel: 'Listener', extra: [['status', 'not registered']], note: 'count starts at 0.'},
+    {line: 1, stack: ['Global'], memory: [['count', '0']], extraLabel: 'Listener', extra: [['status', 'waiting for click']], note: 'The handler is stored. It closes over count. The script can continue.'},
+    {line: 5, stack: ['click handler'], memory: [['count', '1']], output: '1', note: 'The first click runs the callback and updates the closed-over count.'},
+    {line: 5, stack: ['click handler'], memory: [['count', '2']], output: '1\n2', note: 'The second click uses the same closure, so count becomes 2.'},
+  ]}
+/>
+
+## Listeners and closures
+
+Event handlers often form closures. A counter, a selected item, or a component value can live outside the handler and still be updated later. Remove listeners when they are no longer needed, especially on pages that add many of them. Use the same function reference with `removeEventListener`.
+
+## Frontend connections
+
+- Buttons, forms, and keyboard shortcuts all depend on callbacks.
+- React’s `onClick` is a declarative way to register a click callback.
+- Closures in listeners are useful and can also keep stale values if the surrounding data changes.
+
+## Flashcards
+
+<Flashcards lesson="ep-14" />
+
+## Knowledge check
+
+<Quiz lesson="ep-14" />
+
+## Quick revision
+
+- A callback is a function passed to be called later.
+- Timers and events use callbacks because the result is not immediate.
+- Registering a listener does not block the page.
+- Handlers can close over outer state.
+- Remove unused listeners with the same function reference.
+
+<LessonActions lesson="ep-14" />

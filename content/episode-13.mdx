@@ -1,0 +1,85 @@
+import {Flashcards,Quiz,LessonActions} from '@/components/interactive';
+import {CodeStepper} from '@/components/sims';
+
+## Functions as values
+
+In JavaScript, functions are first-class citizens. You can store a function in a binding, pass it as an argument, and return it from another function. That is why callbacks and higher-order functions are possible.
+
+```js
+var greet = function () {
+  console.log('Namaste');
+};
+greet();
+```
+
+`greet` holds a function value. Calling `greet()` runs it.
+
+## Statements and expressions
+
+A **function statement** or declaration looks like this:
+
+```js
+function greet() {
+  console.log('Namaste');
+}
+```
+
+A **function expression** creates a function as part of a larger expression, often an assignment:
+
+```js
+var greet = function () {
+  console.log('Namaste');
+};
+```
+
+Declarations are hoisted with their body. Expressions follow the hoisting rules of the binding they are assigned to.
+
+<CodeStepper
+  title="Statement versus expression"
+  lines={['statement();', 'expression();', 'function statement() {', "  console.log('statement');", '}', 'var expression = function () {', "  console.log('expression');", '};']}
+  steps={[
+    {line: 0, stack: ['Global'], memory: [['statement', 'function'], ['expression', 'undefined']], note: 'Creation stores the declaration fully and the var as undefined.'},
+    {line: 0, stack: ['Global', 'statement()'], memory: [['statement', 'function'], ['expression', 'undefined']], output: 'statement', note: 'The function statement can be called early.'},
+    {line: 1, stack: ['Global'], memory: [['statement', 'function'], ['expression', 'undefined']], output: 'statement\nTypeError', note: 'expression is still undefined, so the call throws.'},
+  ]}
+/>
+
+## Anonymous functions
+
+An anonymous function has no name of its own:
+
+```js
+function () {
+  console.log('hello');
+}
+```
+
+That form cannot stand alone as a statement. Anonymous functions are used as values: assigned, passed, or returned. Named function expressions are also possible and can help with stack traces.
+
+## Parameters and arguments
+
+Parameters are the local names in the definition. Arguments are the values supplied by the caller. First-class functions often receive other functions as arguments. Those received functions are still just values.
+
+## Frontend connections
+
+- React props often include callback functions such as `onClick`.
+- Array methods take functions as arguments because functions are values.
+- Storing handlers in variables makes it possible to add and later remove the same listener.
+
+## Flashcards
+
+<Flashcards lesson="ep-13" />
+
+## Knowledge check
+
+<Quiz lesson="ep-13" />
+
+## Quick revision
+
+- Functions can be stored, passed, and returned.
+- Function statements are hoisted with their body.
+- Function expressions follow the binding’s hoisting rules.
+- Anonymous functions are unnamed function values.
+- Parameters are names; arguments are passed values.
+
+<LessonActions lesson="ep-13" />

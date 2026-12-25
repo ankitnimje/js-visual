@@ -1,0 +1,69 @@
+import {Flashcards,Quiz,LessonActions} from '@/components/interactive';
+import {CodeStepper} from '@/components/sims';
+
+## A new context per call
+
+Invoking a function creates a new execution context. That context is independent of the global context and of earlier calls to the same function. After the function returns, that context is gone.
+
+This is why a function can be reused safely: each call gets a fresh place to store parameters and locals.
+
+## Parameters and arguments
+
+**Parameters** are the local names in the function definition. **Arguments** are the values passed at the call site.
+
+```js
+function greet(name) {
+  var message = 'Hello ' + name;
+  return message;
+}
+greet('Ada');
+```
+
+Here `name` is the parameter. `'Ada'` is the argument. Inside the call, `name` is a local binding initialized to `'Ada'`.
+
+## Local variable environment
+
+The function’s variable environment holds parameters and local declarations. Code inside the function can also look outward for names it does not own. That outward lookup is the scope chain, covered later. For this lesson, the important point is that locals belong to the invocation.
+
+<CodeStepper
+  title="Function invocation playground"
+  lines={['var x = 1;', 'function a() {', '  var x = 10;', '  console.log(x);', '}', 'a();', 'console.log(x);']}
+  steps={[
+    {line: 0, stack: ['Global'], memory: [['x', 'undefined'], ['a', 'function']], note: 'Global creation stores x and a.'},
+    {line: 0, stack: ['Global'], memory: [['x', '1'], ['a', 'function']], note: 'Global x becomes 1.'},
+    {line: 5, stack: ['Global', 'a()'], memory: [['x', 'undefined']], extraLabel: 'Global memory', extra: [['x', '1']], note: 'a() creates a new context. Local x starts as undefined.'},
+    {line: 2, stack: ['Global', 'a()'], memory: [['x', '10']], extraLabel: 'Global memory', extra: [['x', '1']], note: 'The assignment updates the local x, not the global x.'},
+    {line: 3, stack: ['Global', 'a()'], memory: [['x', '10']], extraLabel: 'Global memory', extra: [['x', '1']], output: '10', note: 'console.log reads the local x.'},
+    {line: 6, stack: ['Global'], memory: [['x', '1'], ['a', 'function']], output: '10\n1', note: 'a() has returned. Global x is still 1.'},
+  ]}
+/>
+
+## Returning a value
+
+`return` ends the function and hands a value back. If there is no `return`, the call produces `undefined`. After return, the caller continues with that result.
+
+Two calls can return different values because they ran with different arguments and locals.
+
+## Frontend connections
+
+- Each React event handler invocation has its own local variables for that event.
+- Helper functions stay predictable when they use parameters instead of hidden globals.
+- A returned value is how UI code receives a computed label, total, or formatted date.
+
+## Flashcards
+
+<Flashcards lesson="ep-04" />
+
+## Knowledge check
+
+<Quiz lesson="ep-04" />
+
+## Quick revision
+
+- Every call creates a new function execution context.
+- Parameters are locals; arguments are passed values.
+- Local assignments do not rewrite outer bindings of the same name.
+- Return pops the function context.
+- A missing return yields `undefined`.
+
+<LessonActions lesson="ep-04" />

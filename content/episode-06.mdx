@@ -1,0 +1,76 @@
+import {Flashcards,Quiz,LessonActions} from '@/components/interactive';
+import {CodeStepper} from '@/components/sims';
+
+## undefined is a value
+
+`undefined` is a primitive value. JavaScript uses it as a placeholder when a binding exists but has not been given another value yet.
+
+```js
+var a;
+console.log(a); // undefined
+```
+
+The name `a` is present. Its current value is `undefined`. After `a = 10`, the same binding holds `10`.
+
+## not defined is an error
+
+`not defined` is different. It means lookup failed: the engine could not find that name in the current scope chain.
+
+```js
+console.log(b); // ReferenceError: b is not defined
+```
+
+There is no binding named `b`. The program does not print `undefined`. It throws.
+
+<CodeStepper
+  title="undefined versus not defined"
+  lines={['console.log(a);', 'var a = 7;', 'console.log(a);', 'console.log(b);']}
+  steps={[
+    {line: 0, stack: ['Global'], memory: [['a', 'undefined']], note: 'Creation allocated a and initialized it to undefined. b was never declared.'},
+    {line: 0, stack: ['Global'], memory: [['a', 'undefined']], output: 'undefined', note: 'Reading a is legal. The value is the placeholder undefined.'},
+    {line: 1, stack: ['Global'], memory: [['a', '7']], output: 'undefined', note: 'Assignment replaces undefined with 7.'},
+    {line: 2, stack: ['Global'], memory: [['a', '7']], output: 'undefined\n7', note: 'The second log prints the assigned value.'},
+    {line: 3, stack: ['Global'], memory: [['a', '7']], output: 'undefined\n7\nReferenceError', note: 'b is not defined, so execution throws instead of printing a placeholder.'},
+  ]}
+/>
+
+## Allocation versus assignment
+
+Memory allocation answers “does this name exist?” Assignment answers “what value does it hold now?” Hoisting of `var` is allocation plus initialization to `undefined`. The later `=` is assignment.
+
+A function can also produce `undefined` by omitting `return`, or by reading a missing object property. Those are still values, not missing bindings.
+
+## Loose checks
+
+`undefined` is a real value you can compare:
+
+```js
+a === undefined
+typeof a === 'undefined'
+```
+
+Avoid using `undefined` as a casual empty marker in your own assignments unless the API you are matching already does that. Prefer leaving a missing value unset, or use `null` when you mean “intentionally empty.”
+
+## Frontend connections
+
+- Optional UI data often arrives as `undefined` before a fetch completes.
+- Reading a missing object key yields `undefined`; reading a missing variable throws.
+- Distinguishing those two cases makes loading and error states easier to debug.
+
+## Flashcards
+
+<Flashcards lesson="ep-06" />
+
+## Knowledge check
+
+<Quiz lesson="ep-06" />
+
+## Quick revision
+
+- `undefined` means a value is missing or not yet assigned.
+- `not defined` means the binding itself is missing.
+- Declared `var` names start as `undefined`.
+- Missing names throw `ReferenceError`.
+- Do not treat the two words as synonyms.
+
+<LessonActions lesson="ep-06" />

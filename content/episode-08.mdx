@@ -1,0 +1,85 @@
+import {Flashcards,Quiz,LessonActions} from '@/components/interactive';
+import {CodeStepper} from '@/components/sims';
+
+## Different declarations
+
+`let` and `const` declare bindings with stricter rules than `var`. They are block scoped, they cannot be redeclared in the same scope, and they are not initialized to `undefined` during creation.
+
+`let` can be reassigned. `const` cannot. Prefer `const` unless the binding must change.
+
+## Temporal dead zone
+
+`let` and `const` are hoisted in the sense that the engine knows about them during creation. They are not usable yet. From the start of the scope until the declaration line runs, the binding is in the **temporal dead zone**.
+
+```js
+console.log(x); // ReferenceError
+let x = 10;
+```
+
+This is different from `var`, which would print `undefined`. The TDZ exists to make early reads fail loudly.
+
+<CodeStepper
+  title="Temporal dead zone playground"
+  lines={['console.log(a);', 'console.log(b);', 'var a = 1;', 'let b = 2;', 'console.log(b);']}
+  steps={[
+    {line: 0, stack: ['Global'], memory: [['a', 'undefined'], ['b', 'TDZ']], note: 'Creation initializes a to undefined. b is present but uninitialized.'},
+    {line: 0, stack: ['Global'], memory: [['a', 'undefined'], ['b', 'TDZ']], output: 'undefined', note: 'Reading var a before assignment is allowed.'},
+    {line: 1, stack: ['Global'], memory: [['a', 'undefined'], ['b', 'TDZ']], output: 'undefined\nReferenceError', note: 'Reading let b in the TDZ throws. The later lines do not run.'},
+  ]}
+/>
+
+If the early `console.log(b)` is removed, execution continues, `b` is initialized to `2`, and the last log prints `2`.
+
+## const rules
+
+`const` must be initialized:
+
+```js
+const c; // SyntaxError
+const d = 3;
+d = 4; // TypeError
+```
+
+The binding cannot be reassigned. If the value is an object or array, the contents can still change:
+
+```js
+const user = {name: 'Ada'};
+user.name = 'Grace'; // allowed
+```
+
+## Syntax and redeclaration
+
+These are errors in the same scope:
+
+```js
+let x = 1;
+let x = 2;
+var y = 1;
+let y = 2;
+```
+
+`var` is more permissive about redeclaration, which is one reason modern code prefers `let` and `const`.
+
+## Frontend connections
+
+- Component state and props are usually treated as bindings that should not be casually reassigned.
+- TDZ errors often appear when a variable is used above its declaration in a block or module.
+- `const` objects can still be mutated, so immutability needs a copy, not only a const binding.
+
+## Flashcards
+
+<Flashcards lesson="ep-08" />
+
+## Knowledge check
+
+<Quiz lesson="ep-08" />
+
+## Quick revision
+
+- `let` and `const` are hoisted but stay in the TDZ until initialized.
+- TDZ reads throw, unlike `var`.
+- `const` needs a value and cannot be reassigned.
+- `const` does not freeze object contents.
+- Same-scope redeclaration of `let` or `const` is a syntax error.
+
+<LessonActions lesson="ep-08" />

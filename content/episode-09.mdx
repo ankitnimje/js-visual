@@ -1,0 +1,84 @@
+import {Flashcards,Quiz,LessonActions} from '@/components/interactive';
+import {CodeStepper} from '@/components/sims';
+
+## What a block is
+
+A block is a pair of curly braces that groups statements. It is also called a compound statement. Blocks appear in `if`, `for`, and as standalone `{ }` groups.
+
+```js
+{
+  var a = 10;
+  let b = 20;
+  const c = 30;
+}
+```
+
+The block lets you treat several statements as one unit. It also creates a scope for `let` and `const`.
+
+## Block scope
+
+`let` and `const` declared in a block are visible only inside that block. `var` is not block scoped. After the block ends, `a` can still be read, while `b` and `c` cannot.
+
+```js
+{
+  var a = 10;
+  let b = 20;
+}
+console.log(a); // 10
+console.log(b); // ReferenceError
+```
+
+## Shadowing
+
+Shadowing happens when an inner binding uses the same name as an outer binding. Inside the inner scope, the inner name wins.
+
+<CodeStepper
+  title="Shadowing playground"
+  lines={['var a = 100;', '{', '  var a = 10;', '  let b = 20;', '  console.log(a);', '  console.log(b);', '}', 'console.log(a);']}
+  steps={[
+    {line: 0, stack: ['Global'], memory: [['a', '100']], note: 'Global a is 100.'},
+    {line: 2, stack: ['Global'], memory: [['a', '10']], extraLabel: 'Block', extra: [['b', '20']], note: 'var a = 10 shadows and also updates the same function/global var binding.'},
+    {line: 4, stack: ['Global'], memory: [['a', '10']], extraLabel: 'Block', extra: [['b', '20']], output: '10', note: 'The log inside the block sees 10.'},
+    {line: 5, stack: ['Global'], memory: [['a', '10']], extraLabel: 'Block', extra: [['b', '20']], output: '10\n20', note: 'b is available only in the block.'},
+    {line: 7, stack: ['Global'], memory: [['a', '10']], output: '10\n20\n10', note: 'After the block, a is still 10 because var was not confined to the block.'},
+  ]}
+/>
+
+With `let a = 100` outside and `let a = 10` inside, the inner `a` shadows the outer one without changing it. After the block, the outer `a` is `100` again.
+
+## Illegal shadowing
+
+Some combinations are forbidden. A `var` cannot shadow a `let` in a way that leaks out of the block and collides with it:
+
+```js
+let a = 20;
+{
+  var a = 30; // SyntaxError
+}
+```
+
+`var` would try to live in the outer function or global scope, where `a` is already declared with `let`. The reverse pattern, `var` outside and `let` inside a block, is allowed because the inner `let` stays in the block.
+
+## Frontend connections
+
+- Loop variables declared with `let` stay inside each iteration’s block, which matters for callbacks.
+- Reusing the same name in nested UI helpers can hide an outer value and cause confusing bugs.
+- Prefer block-scoped declarations so temporary values do not leak.
+
+## Flashcards
+
+<Flashcards lesson="ep-09" />
+
+## Knowledge check
+
+<Quiz lesson="ep-09" />
+
+## Quick revision
+
+- A block groups statements and can create scope.
+- `let` and `const` are block scoped; `var` is not.
+- Shadowing hides an outer name inside an inner scope.
+- `let` shadowing can leave the outer value unchanged.
+- Some `var`/`let` collisions are illegal shadowing.
+
+<LessonActions lesson="ep-09" />

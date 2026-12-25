@@ -1,0 +1,68 @@
+import {Flashcards,Quiz,LessonActions} from '@/components/interactive';
+import {TimerTrustSim} from '@/components/sims';
+
+## Delay is a minimum
+
+`setTimeout(callback, delay)` asks the runtime to queue the callback after at least `delay` milliseconds. It does not promise that the callback will start at that exact instant.
+
+Other work can already be on the stack or in the queues. The timer is a request, not a hard real-time appointment.
+
+## Blocked main thread
+
+If synchronous code occupies the main thread, the callback waits even after the delay has passed.
+
+```js
+console.log('Start');
+setTimeout(() => console.log('Timer'), 1000);
+const end = Date.now() + 3000;
+while (Date.now() < end) {}
+console.log('End');
+```
+
+The busy loop lasts about three seconds. The timer expires during that loop, but the callback cannot run until the stack is free. So Timer appears after End, later than one second.
+
+<TimerTrustSim />
+
+## Zero delay
+
+`setTimeout(fn, 0)` still does not run immediately. The current script finishes, microtasks drain, and then the timer task can run.
+
+```js
+console.log('A');
+setTimeout(() => console.log('B'), 0);
+console.log('C');
+```
+
+The output is A, C, B.
+
+Browsers may also clamp very small delays, especially for nested timers. Do not use nested zero-delay timers as a precise clock.
+
+## When timers are the wrong tool
+
+Timers are useful for deferring work and for rough waits. They are a poor fit for smooth animation or exact scheduling. `requestAnimationFrame` is usually better for visual updates because it aligns with rendering.
+
+If you need ordering with promises, remember that promise reactions are microtasks and typically run before a ready timer.
+
+## Frontend connections
+
+- A loading spinner can freeze if a long computation blocks the main thread, even if a timer was set.
+- Debounced search boxes use timers, but the actual delay can stretch under load.
+- UI animations should follow the display refresh, not a chain of `setTimeout` calls.
+
+## Flashcards
+
+<Flashcards lesson="ep-17" />
+
+## Knowledge check
+
+<Quiz lesson="ep-17" />
+
+## Quick revision
+
+- Timer delay is a minimum wait.
+- A busy stack delays the callback.
+- `setTimeout(fn, 0)` still runs later.
+- Nested timers can be clamped.
+- Use rendering APIs for animation timing.
+
+<LessonActions lesson="ep-17" />

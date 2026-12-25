@@ -1,0 +1,76 @@
+import {Flashcards,Quiz,LessonActions} from '@/components/interactive';
+import {ArrayMethodsSim} from '@/components/sims';
+
+## map transforms
+
+`map` creates a new array by applying a callback to every item. The result has the same length as the input.
+
+```js
+const nums = [1, 2, 3, 4];
+const doubled = nums.map((n) => n * 2);
+// [2, 4, 6, 8]
+```
+
+`map` does not change `nums`. Use it when you want a transformed list, such as labels from user objects.
+
+## filter selects
+
+`filter` creates a new array of items whose callback returns a truthy value.
+
+```js
+const evens = nums.filter((n) => n % 2 === 0);
+// [2, 4]
+```
+
+The result can be shorter than the input. Use `filter` for search results, visible rows, or completed tasks.
+
+## reduce combines
+
+`reduce` folds an array into one result. The callback receives an accumulator and the current item.
+
+```js
+const total = nums.reduce((acc, n) => acc + n, 0);
+// 10
+```
+
+The `0` is the initial accumulator. Always consider an initial value, especially for empty arrays. The result can be a number, string, object, or another array.
+
+<ArrayMethodsSim />
+
+## Chaining and copies
+
+Because `map` and `filter` return arrays, you can chain them:
+
+```js
+const labels = users
+  .filter((user) => user.active)
+  .map((user) => user.name);
+```
+
+Each step returns a new array. Prefer these methods when they make the intent clearer than a manual loop. A plain loop is still fine when the logic is more complex.
+
+`forEach` is different: it runs a callback for side effects and returns `undefined`. Do not expect a transformed array from `forEach`.
+
+## Frontend connections
+
+- UI lists are often `filter` plus `map` over fetched data.
+- Totals, grouped counts, and lookup objects are common `reduce` results.
+- Returning new arrays helps React see that data changed.
+
+## Flashcards
+
+<Flashcards lesson="ep-19" />
+
+## Knowledge check
+
+<Quiz lesson="ep-19" />
+
+## Quick revision
+
+- `map` transforms every item into a new array.
+- `filter` keeps items that pass a test.
+- `reduce` combines items into one result.
+- These methods do not mutate the original array.
+- Chain them when each step stays readable.
+
+<LessonActions lesson="ep-19" />

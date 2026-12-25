@@ -1,0 +1,71 @@
+import {Flashcards,Quiz,LessonActions} from '@/components/interactive';
+import {CodeStepper} from '@/components/sims';
+
+## The empty program
+
+The shortest JavaScript program is an empty file. Even then, the engine creates a global execution context and sets up the global object. In a browser, that global object is `window`.
+
+Open DevTools on a blank page and you can still inspect `window` and `this`. The runtime is already prepared before any of your statements run.
+
+## Global object
+
+The global object holds built-in values such as `window`, `this` at the global level in a classic script, and many browser APIs. You can read `window` without declaring it because the environment provides it.
+
+This lesson uses the browser model from the course. Modules and Node.js have different global objects, but the idea is the same: there is a top-level environment.
+
+## Window and this
+
+In a classic browser script, at the global level:
+
+```js
+this === window; // true
+```
+
+`this` is a special keyword whose value depends on how a function is called. At the global level of a classic script, it refers to the global object. Later courses spend more time on `this` inside methods and constructors.
+
+<CodeStepper
+  title="Global object playground"
+  lines={['var a = 10;', 'function b() {', '  var x = 5;', '}', 'console.log(window.a);', 'console.log(a);', 'console.log(this === window);']}
+  steps={[
+    {line: 0, stack: ['Global'], memory: [['a', 'undefined'], ['b', 'function']], extraLabel: 'window', extra: [['a', 'undefined'], ['b', 'function']], note: 'Global var a and function b become properties of window in this browser model.'},
+    {line: 0, stack: ['Global'], memory: [['a', '10'], ['b', 'function']], extraLabel: 'window', extra: [['a', '10'], ['b', 'function']], note: 'Assigning a also updates window.a.'},
+    {line: 4, stack: ['Global'], memory: [['a', '10'], ['b', 'function']], extraLabel: 'window', extra: [['a', '10']], output: '10', note: 'window.a reads the global binding.'},
+    {line: 5, stack: ['Global'], memory: [['a', '10'], ['b', 'function']], output: '10\n10', note: 'The bare name a resolves to the same global value.'},
+    {line: 6, stack: ['Global'], memory: [['a', '10'], ['b', 'function']], output: '10\n10\ntrue', note: 'At this global level, this is window.'},
+  ]}
+/>
+
+## Global bindings
+
+A global `var` or function declaration becomes a property of `window` in this model. `let` and `const` at the top level are still global bindings, but they are not attached as `window` properties.
+
+```js
+let c = 20;
+console.log(window.c); // undefined
+```
+
+That difference matters when you inspect the global object in DevTools.
+
+## Frontend connections
+
+- Browser APIs such as `window.localStorage` and `window.fetch` live on the global object.
+- Accidental globals can overwrite or collide with other scripts on the page.
+- Modules avoid attaching declarations to `window`, which keeps page scripts safer.
+
+## Flashcards
+
+<Flashcards lesson="ep-05" />
+
+## Knowledge check
+
+<Quiz lesson="ep-05" />
+
+## Quick revision
+
+- Even empty code creates a global execution context.
+- The browser global object is `window`.
+- In a classic global script, `this` is `window`.
+- Global `var` bindings appear on `window`.
+- Global `let` and `const` do not become `window` properties.
+
+<LessonActions lesson="ep-05" />

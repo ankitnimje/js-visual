@@ -1,0 +1,61 @@
+import {Flashcards,Quiz,LessonActions} from '@/components/interactive';
+import {CodeStepper} from '@/components/sims';
+
+## How to use this review
+
+The Diwali Q&A sits in the playlist after block scope. Use it as a checkpoint. Pause on each question, predict the output, then trace creation, execution, and scope. These notes collect the same families of questions in original form.
+
+## Execution and hoisting
+
+Start every snippet with memory setup. Function declarations are ready early. `var` names exist as `undefined`. A function expression is not callable until assigned.
+
+<CodeStepper
+  title="Review trace"
+  lines={['console.log(x);', 'printName();', 'var x = 7;', 'function printName() {', "  console.log('Namaste');", '}']}
+  steps={[
+    {line: 0, stack: ['Global'], memory: [['x', 'undefined'], ['printName', 'function']], note: 'Creation stores x as undefined and printName as a function.'},
+    {line: 0, stack: ['Global'], memory: [['x', 'undefined'], ['printName', 'function']], output: 'undefined', note: 'x is hoisted, so the log prints undefined rather than throwing.'},
+    {line: 1, stack: ['Global', 'printName()'], memory: [['x', 'undefined'], ['printName', 'function']], output: 'undefined\nNamaste', note: 'The function declaration can run before its line.'},
+    {line: 2, stack: ['Global'], memory: [['x', '7'], ['printName', 'function']], output: 'undefined\nNamaste', note: 'Assignment writes 7 into x.'},
+  ]}
+/>
+
+If `printName` were `var printName = function () {}`, the early call would throw because the binding would still be `undefined`.
+
+## Scope and declarations
+
+Ask three questions:
+
+1. Does the name exist in this scope or an outer one?
+2. Has a `let` or `const` left the temporal dead zone?
+3. Is an inner name shadowing an outer name?
+
+`undefined` means the binding exists. `not defined` means lookup failed. Block-scoped names disappear after the block. Closures, which come next, keep outer bindings alive when a function still needs them.
+
+## Interview habits
+
+Speak the trace out loud: creation, then each line, then the console. If the output surprises you, find the first line where memory differs from your guess. That habit is more useful than memorizing one famous snippet.
+
+## Frontend connections
+
+- Code review is faster when you can say whether a bug is hoisting, scope, or timing.
+- UI bugs often mix a stale closure with an async callback; the Q&A prepares that later topic.
+- Clear traces help you explain a production issue without guessing.
+
+## Flashcards
+
+<Flashcards lesson="qna" />
+
+## Knowledge check
+
+<Quiz lesson="qna" />
+
+## Quick revision
+
+- Trace creation before execution.
+- Separate `undefined` from `not defined`.
+- Check TDZ and block scope for `let` and `const`.
+- Function declarations and function expressions hoist differently.
+- Explain the first surprising line, not only the final output.
+
+<LessonActions lesson="qna" />

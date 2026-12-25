@@ -1,0 +1,68 @@
+import {Flashcards,Quiz,LessonActions} from '@/components/interactive';
+import {CodeStepper} from '@/components/sims';
+
+## Engine and runtime
+
+A JavaScript engine parses and executes code. V8 is the engine in Chrome and Node.js. Other browsers use other engines. The engine is not the whole runtime. Browsers add Web APIs, queues, and the event loop around it.
+
+When you say “JavaScript is single-threaded,” you are talking about the main execution thread in this model. The runtime can still wait on timers and network work outside that thread.
+
+## Parsing and AST
+
+The engine first reads source text and parses it. Parsing produces an **abstract syntax tree**, a structured representation of the program. If the syntax is invalid, execution does not begin.
+
+```js
+function add(a, b) {
+  return a + b;
+}
+```
+
+The tree records that this is a function with parameters `a` and `b` and a return statement. Later stages work from that tree, not from the raw characters.
+
+## Interpreter and compiler
+
+Modern engines mix interpretation and compilation. An interpreter can start quickly. A compiler can produce faster machine code for hot paths. **JIT** means just-in-time compilation: the engine compiles code while the program is running, then may optimize or deoptimize based on what it observes.
+
+<CodeStepper
+  title="Engine pipeline model"
+  lines={['source code', 'parser', 'AST', 'interpreter / compiler', 'optimized machine code']}
+  steps={[
+    {line: 0, extraLabel: 'Stage', extra: [['current', 'source']], note: 'The engine receives JavaScript source text.'},
+    {line: 1, extraLabel: 'Stage', extra: [['current', 'parser']], note: 'The parser checks syntax and builds structure.'},
+    {line: 2, extraLabel: 'Stage', extra: [['current', 'AST']], note: 'The AST represents functions, statements, and expressions.'},
+    {line: 3, extraLabel: 'Stage', extra: [['current', 'interpreter / compiler']], note: 'The engine can interpret quickly and compile hot code.'},
+    {line: 4, extraLabel: 'Stage', extra: [['current', 'optimized code']], note: 'Optimized code can be discarded if later runs violate the assumptions.'},
+  ]}
+/>
+
+This diagram is a teaching model. Real engines have more internal stages, caches, and heuristics.
+
+## Garbage collection
+
+The engine allocates memory for objects, functions, and closures. **Garbage collection** reclaims memory that is no longer reachable. If a closure or listener still points at a value, that value stays alive.
+
+You do not manually free ordinary JavaScript objects. You do need to avoid accidental retention, such as unused listeners or growing caches.
+
+## Frontend connections
+
+- Large bundles take longer to parse and compile before a page becomes interactive.
+- Stable object shapes help engines optimize repeated UI code.
+- Memory leaks in SPAs often come from retained closures, listeners, or detached DOM nodes.
+
+## Flashcards
+
+<Flashcards lesson="ep-16" />
+
+## Knowledge check
+
+<Quiz lesson="ep-16" />
+
+## Quick revision
+
+- The engine parses and runs JavaScript.
+- The runtime also includes browser APIs and queues.
+- Parsing builds an AST.
+- JIT compilation speeds up hot code during execution.
+- Garbage collection frees unreachable memory.
+
+<LessonActions lesson="ep-16" />

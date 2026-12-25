@@ -1,0 +1,82 @@
+import {Flashcards,Quiz,LessonActions} from '@/components/interactive';
+import {CodeStepper} from '@/components/sims';
+
+## Creation before execution
+
+Hoisting is the observation that some names can be used before the line that declares them. In the course model, this happens because execution context creation stores declarations in memory first. The source file is not rewritten. The engine simply prepares bindings before it runs statements.
+
+## Variable hoisting
+
+A `var` declaration is stored during creation and initialized to `undefined`. The later assignment writes the real value.
+
+```js
+console.log(x);
+var x = 7;
+console.log(x);
+```
+
+The first log prints `undefined`. The second prints `7`. The name exists early; the assigned value does not.
+
+## Function hoisting
+
+A function declaration is stored with its body. That is why this works:
+
+```js
+getName();
+function getName() {
+  console.log('Namaste JavaScript');
+}
+```
+
+The call can run before the declaration line because creation already stored the function.
+
+<CodeStepper
+  title="Hoisting playground"
+  lines={['getName();', 'console.log(x);', 'console.log(getName);', 'var x = 7;', 'function getName() {', "  console.log('Namaste JavaScript');", '}']}
+  steps={[
+    {line: 0, stack: ['Global'], memory: [['x', 'undefined'], ['getName', 'function']], note: 'Creation stores x as undefined and getName as a full function.'},
+    {line: 0, stack: ['Global', 'getName()'], memory: [['x', 'undefined'], ['getName', 'function']], output: 'Namaste JavaScript', note: 'The function call succeeds before its declaration line.'},
+    {line: 1, stack: ['Global'], memory: [['x', 'undefined'], ['getName', 'function']], output: 'Namaste JavaScript\nundefined', note: 'x exists, but the assignment has not run yet.'},
+    {line: 2, stack: ['Global'], memory: [['x', 'undefined'], ['getName', 'function']], output: 'Namaste JavaScript\nundefined\nfunction', note: 'Logging getName shows the stored function.'},
+    {line: 3, stack: ['Global'], memory: [['x', '7'], ['getName', 'function']], output: 'Namaste JavaScript\nundefined\nfunction', note: 'The assignment finally writes 7 into x.'},
+  ]}
+/>
+
+## What is not hoisted the same way
+
+A function expression stored in `var` is different:
+
+```js
+getName();
+var getName = function () {
+  console.log('Namaste');
+};
+```
+
+Creation stores `getName` as `undefined`. Calling it too early throws a TypeError, because `undefined` is not a function. Arrow functions assigned to `var` behave the same way.
+
+`let` and `const` are also prepared early, but they stay in the temporal dead zone until their declaration runs. That is a later lesson.
+
+## Frontend connections
+
+- Import bindings and function declarations are easier to follow when you separate setup from execution.
+- Calling a callback before it is assigned is a common source of “is not a function” errors.
+- Hoisting questions in interviews are really questions about creation-phase memory.
+
+## Flashcards
+
+<Flashcards lesson="ep-03" />
+
+## Knowledge check
+
+<Quiz lesson="ep-03" />
+
+## Quick revision
+
+- Creation stores declarations before statements run.
+- `var` starts as `undefined`.
+- Function declarations are stored with their body.
+- Function expressions are not callable until assigned.
+- Hoisting is a memory model, not source-code moving.
+
+<LessonActions lesson="ep-03" />

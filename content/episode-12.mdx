@@ -1,0 +1,86 @@
+import {Flashcards,Quiz,LessonActions} from '@/components/interactive';
+import {CodeStepper} from '@/components/sims';
+
+## Closures as private state
+
+A closure can hide a value and expose only the operations that should be public.
+
+```js
+function createCounter() {
+  var count = 0;
+  return {
+    increment: function () {
+      count += 1;
+      return count;
+    },
+    value: function () {
+      return count;
+    },
+  };
+}
+```
+
+Outside code cannot read `count` directly. It can only call the returned functions. Those functions still close over `count`.
+
+## Function factories
+
+A factory returns a new function configured by stored values.
+
+```js
+function multiplyBy(factor) {
+  return function (n) {
+    return n * factor;
+  };
+}
+var double = multiplyBy(2);
+double(5); // 10
+```
+
+`multiplyBy(2)` returns a function that remembers `factor` as `2`. `multiplyBy(3)` would create a different closure.
+
+<CodeStepper
+  title="Once helper playground"
+  lines={['function once(fn) {', '  var ran = false;', '  return function () {', '    if (ran) return;', '    ran = true;', '    return fn();', '  };', '}', 'var start = once(function () { return "ready"; });', 'console.log(start());', 'console.log(start());']}
+  steps={[
+    {line: 8, stack: ['Global'], memory: [['start', 'function']], extraLabel: 'Closed-over', extra: [['ran', 'false']], note: 'once returns a function that closes over ran and fn.'},
+    {line: 9, stack: ['Global', 'start()'], memory: [['ran', 'true']], output: 'ready', note: 'The first call runs fn and flips ran to true.'},
+    {line: 10, stack: ['Global', 'start()'], memory: [['ran', 'true']], output: 'ready\nundefined', note: 'The second call sees ran and returns without calling fn again.'},
+  ]}
+/>
+
+## Once and memo helpers
+
+`once` is a closure pattern: the returned function remembers whether it already ran. Memoization is similar: the returned function remembers previous inputs and results. Both keep private state in an outer binding.
+
+## Common interview traps
+
+- Assuming a loop with `var` captured a fresh value for each callback.
+- Forgetting that two factory calls create two independent environments.
+- Thinking the outer function must stay on the stack for the closure to work.
+- Ignoring that a retained closure keeps its outer data reachable.
+
+When you explain a closure, name the outer binding, the inner function, and the moment the inner function is called.
+
+## Frontend connections
+
+- Debounce and throttle helpers keep timer IDs in closures.
+- Event handlers close over component values from the render that created them.
+- Private module state is often just a closure or a module scope.
+
+## Flashcards
+
+<Flashcards lesson="ep-12" />
+
+## Knowledge check
+
+<Quiz lesson="ep-12" />
+
+## Quick revision
+
+- Closures can hide state behind returned functions.
+- Factories produce specialized functions with stored configuration.
+- `once` remembers whether it already ran.
+- Each factory call can create a new environment.
+- Interview answers should name the closed-over binding.
+
+<LessonActions lesson="ep-12" />

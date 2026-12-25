@@ -1,0 +1,71 @@
+import {Flashcards,Quiz,LessonActions} from '@/components/interactive';
+import {CodeStepper} from '@/components/sims';
+
+## Functions remember surroundings
+
+A closure is a function bundled with its lexical environment. When a function is created, it keeps access to the bindings that were in scope at that place in the source.
+
+This is a consequence of lexical scope. The inner function does not need the outer function to still be on the call stack in order to use those outer names.
+
+## A returned inner function
+
+```js
+function outer() {
+  var count = 0;
+  function inner() {
+    count = count + 1;
+    return count;
+  }
+  return inner;
+}
+var counter = outer();
+counter();
+counter();
+```
+
+`outer()` returns `inner`. After `outer` finishes, `counter` still holds that inner function. Each call updates the same closed-over `count`.
+
+<CodeStepper
+  title="Closure playground"
+  lines={['function outer() {', '  var count = 0;', '  function inner() {', '    count = count + 1;', '    return count;', '  }', '  return inner;', '}', 'var counter = outer();', 'console.log(counter());', 'console.log(counter());']}
+  steps={[
+    {line: 8, stack: ['Global', 'outer()'], memory: [['count', '0'], ['inner', 'function']], extraLabel: 'Global memory', extra: [['counter', 'undefined']], note: 'outer() creates count and inner. inner closes over count.'},
+    {line: 8, stack: ['Global'], memory: [['counter', 'inner']], extraLabel: 'Closed-over', extra: [['count', '0']], note: 'outer returns inner. The global call stack no longer has outer, but count stays reachable.'},
+    {line: 9, stack: ['Global', 'counter()'], memory: [['count', '1']], output: '1', note: 'The first counter() increments the closed-over count and returns 1.'},
+    {line: 10, stack: ['Global', 'counter()'], memory: [['count', '2']], output: '1\n2', note: 'The second call sees the updated count, not a reset copy.'},
+  ]}
+/>
+
+## Why the values survive
+
+Normally, locals disappear when a function returns. A closure keeps those locals reachable because the inner function still needs them. The values are live bindings, so later calls can read and update them.
+
+If two calls to `outer()` each return a new `inner`, each returned function has its own `count`.
+
+## Uses and costs
+
+Closures power private state, function factories, event handlers, and callbacks. They can also keep data alive longer than you expect. If a retained function closes over a large object, that object stays reachable until the function itself is unreachable.
+
+## Frontend connections
+
+- React event handlers often close over props and state from a render.
+- A stale closure is a handler that still sees an old value.
+- Module patterns hide state and export only the functions that should be public.
+
+## Flashcards
+
+<Flashcards lesson="ep-10" />
+
+## Knowledge check
+
+<Quiz lesson="ep-10" />
+
+## Quick revision
+
+- A closure is a function plus its lexical environment.
+- Returned inner functions can still use outer bindings.
+- Closed-over values are live, not always frozen copies.
+- Separate outer calls can create separate closures.
+- Closures are useful and can retain memory.
+
+<LessonActions lesson="ep-10" />

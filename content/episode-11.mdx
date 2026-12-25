@@ -1,0 +1,89 @@
+import {Flashcards,Quiz,LessonActions} from '@/components/interactive';
+import {CodeStepper} from '@/components/sims';
+
+## The famous loop
+
+This interview question combines closures, timers, and loop scope:
+
+```js
+function x() {
+  for (var i = 1; i <= 5; i++) {
+    setTimeout(function () {
+      console.log(i);
+    }, i * 1000);
+  }
+}
+x();
+```
+
+Many people expect `1 2 3 4 5`. The `var` version prints `6 6 6 6 6`.
+
+## Why var prints the same value
+
+`var i` is one function-scoped binding. The loop finishes quickly and leaves `i` as `6`. Each timeout callback closes over that same `i`. When the callbacks run later, they all read `6`.
+
+The delays still stagger the logs by about one second. The values are identical because the callbacks share one binding.
+
+<CodeStepper
+  title="var loop playground"
+  lines={['for (var i = 1; i <= 5; i++) {', '  setTimeout(function () {', '    console.log(i);', '  }, i * 1000);', '}', '// later callbacks run']}
+  steps={[
+    {line: 0, stack: ['Global'], memory: [['i', '1']], extraLabel: 'Timers', extra: [['queued', 'callback for shared i']], note: 'First iteration schedules a callback that closes over i.'},
+    {line: 0, stack: ['Global'], memory: [['i', '5']], extraLabel: 'Timers', extra: [['queued', '5 callbacks, same i']], note: 'The loop continues. Every callback still points at the same i.'},
+    {line: 0, stack: ['Global'], memory: [['i', '6']], extraLabel: 'Timers', extra: [['queued', '5 callbacks']], note: 'The loop ends with i equal to 6. No callback has printed yet.'},
+    {line: 5, stack: ['timer callbacks'], memory: [['i', '6']], output: '6 6 6 6 6', note: 'Each delayed callback reads the current i, which is 6.'},
+  ]}
+/>
+
+## Fixing it with let
+
+```js
+for (let i = 1; i <= 5; i++) {
+  setTimeout(function () {
+    console.log(i);
+  }, i * 1000);
+}
+```
+
+`let` is block scoped. Each iteration gets a new `i`. Each callback closes over that iteration’s binding, so the logs become `1 2 3 4 5`.
+
+## Fixing it with a closure
+
+If you must keep `var`, wrap the timeout in a function that takes the current value:
+
+```js
+function close(x) {
+  setTimeout(function () {
+    console.log(x);
+  }, x * 1000);
+}
+for (var i = 1; i <= 5; i++) {
+  close(i);
+}
+```
+
+Each `close(i)` call creates a new local `x`. The callback closes over that copy.
+
+## Frontend connections
+
+- Click handlers created in a loop need a fresh binding for each item.
+- `let` in `for` loops is the usual modern fix.
+- Timer delays do not freeze the loop; they schedule later work.
+
+## Flashcards
+
+<Flashcards lesson="ep-11" />
+
+## Knowledge check
+
+<Quiz lesson="ep-11" />
+
+## Quick revision
+
+- `var` gives the loop one shared `i`.
+- Timeout callbacks run after the loop, so they see the final `var` value.
+- `let` creates a new binding per iteration.
+- A helper function can also capture each value.
+- The delays affect when logs appear, not which binding is closed over.
+
+<LessonActions lesson="ep-11" />

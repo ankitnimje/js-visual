@@ -1,0 +1,65 @@
+import {Flashcards,Quiz,LessonActions} from '@/components/interactive';
+import {EventLoopSim} from '@/components/sims';
+
+## Runtime pieces
+
+JavaScript on a page does not work alone. The **runtime** includes the engine, the call stack, Web APIs, queues, and the event loop.
+
+The engine runs the current stack. Web APIs handle timers, DOM events, and network requests. When those finish, they queue callbacks. The **event loop** moves queued work onto the stack when the stack is empty.
+
+## Callback queue
+
+Timer callbacks and many DOM callbacks wait in the callback queue, also called the task queue. A `setTimeout` delay only makes the callback eligible. It still waits for the current synchronous code to finish and for the event loop to pick it up.
+
+```js
+console.log('Start');
+setTimeout(() => console.log('Timer'), 0);
+console.log('End');
+```
+
+The output is Start, End, Timer.
+
+## Microtask queue
+
+Promises and `queueMicrotask` use the **microtask queue**. After the current stack clears, the event loop drains microtasks before taking the next task from the callback queue.
+
+<EventLoopSim />
+
+In the playground, Start and End print first because they are synchronous. Then the promise microtask prints Promise. The timer task prints Timer last.
+
+## Starvation and order
+
+If microtasks keep adding more microtasks, the loop can stay busy and delay rendering or timer tasks. That is why unbounded promise chains can freeze a page.
+
+A practical order to remember:
+
+1. Run the current synchronous script.
+2. Drain microtasks.
+3. The browser may render.
+4. Take the next task, such as a timer or click.
+
+This is a teaching model. Browsers have more queues, but this order explains the common interview examples.
+
+## Frontend connections
+
+- `fetch().then(...)` updates UI in a microtask after the current code.
+- `setTimeout` is a task, so it usually runs after ready promises.
+- Long synchronous work delays both rendering and queued callbacks.
+
+## Flashcards
+
+<Flashcards lesson="ep-15" />
+
+## Knowledge check
+
+<Quiz lesson="ep-15" />
+
+## Quick revision
+
+- The runtime includes the engine, Web APIs, queues, and the event loop.
+- Timer callbacks wait in the task queue.
+- Promise reactions wait in the microtask queue.
+- Microtasks run before the next task.
+- Endless microtasks can starve the page.
+
+<LessonActions lesson="ep-15" />
